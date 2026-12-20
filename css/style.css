@@ -1,0 +1,2505 @@
+:root {
+  --ink: #35483c; --muted: #788579; --green: #657d65; --pale: #edf0e5;
+  --cream: #f8f6ed; --line: #dfe4d8; --accent: #c18d62;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--cream); font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+.topbar { min-height: 76px; display:flex; align-items:center; justify-content:space-between; padding: 0 7vw; border-bottom:1px solid var(--line); background:rgba(248,246,237,.92); }
+.brand { color:var(--ink); text-decoration:none; font-family:serif; font-size:22px; letter-spacing:2px; }
+.brand span { display:block; font:10px Arial,sans-serif; letter-spacing:3px; color:var(--muted); margin-top:4px; }
+nav { display:flex; gap:22px; align-items:center; }
+button { font:inherit; cursor:pointer; }
+.nav-link { border:0; background:none; color:var(--ink); padding:10px 0; font-size:14px; }
+.nav-link:hover { color:var(--accent); }
+#nav-count { display:inline-grid; place-items:center; background:#e4e9dc; border-radius:50%; min-width:20px; height:20px; font-size:11px; margin-left:3px; }
+.page { display:none; min-height:calc(100vh - 150px); padding:70px 8vw 90px; }
+.page.active { display:block; }
+.hero.active { display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:5vw; padding-top:8vh; padding-bottom:8vh; }
+.eyebrow { color:#9b9d7d; letter-spacing:3px; font:11px Arial,sans-serif; }
+h1,h2 { font-family: Georgia, "Noto Serif SC", serif; font-weight:500; }
+h1 { font-size:clamp(38px,5vw,66px); line-height:1.35; letter-spacing:3px; margin:20px 0; }
+h2 { font-size:42px; margin:12px 0; }
+.intro { max-width:490px; line-height:2; color:var(--muted); font-size:15px; }
+.actions { display:flex; gap:14px; margin-top:32px; flex-wrap:wrap; }
+.primary,.secondary { border-radius:3px; padding:14px 24px; }
+.primary { background:var(--green); color:white; border:1px solid var(--green); }
+.primary:hover { background:#506850; }
+.primary span { margin-left:15px; }
+.secondary { background:transparent; color:var(--green); border:1px solid #aab6a4; }
+.small-note { margin-top:55px; font-size:12px; color:#9a9e8d; letter-spacing:1px; }
+.hero-art { height:min(540px,65vw); min-height:350px; border-radius:48% 48% 5px 5px; background:radial-gradient(circle at 50% 28%,#f6e8c9 0 13%,transparent 13.5%), linear-gradient(145deg,#dfe8d5,#b9c9b2 58%,#899f86); position:relative; overflow:hidden; display:grid; place-items:center; }
+.sun { position:absolute; width:190px;height:190px;border-radius:50%;background:#f3dfb7;opacity:.7;top:13%;left:33%; }
+.leaf { position:absolute; color:#627d62; font-family:Georgia,serif; text-shadow:0 8px 18px #5a705333; }
+.leaf-a { font-size:190px; transform:rotate(-24deg); top:24%; left:22%; }
+.leaf-b { font-size:230px; transform:rotate(24deg); top:33%; right:12%; color:#496b55; }
+.art-label { position:absolute; bottom:25px; color:#f8f6ed; letter-spacing:3px; font:10px Arial,sans-serif; }
+.section-heading { text-align:center; max-width:680px; margin:0 auto 42px; }
+.section-heading p:last-child { color:var(--muted); line-height:1.8; }
+.plant-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; max-width:1100px; margin:auto; }
+.plant-card { background:#fffefa; border:1px solid var(--line); padding:18px; transition:transform .2s, box-shadow .2s; }
+.plant-card:hover { transform:translateY(-4px); box-shadow:0 12px 28px #35483c12; }
+.plant-visual { height:180px; display:grid; place-items:center; background:linear-gradient(140deg,#edf0e5,#f5eee0); font-size:76px; }
+.plant-card h3 { margin:16px 0 4px; font-family:Georgia,serif; font-size:22px; font-weight:500; }
+.latin { color:#9b9d7d; font:italic 12px Georgia,serif; }
+.plant-card p { color:var(--muted); font-size:13px; line-height:1.8; min-height:48px; }
+.card-actions { display:flex; gap:9px; margin-top:14px; }
+.card-actions button { flex:1; padding:10px 8px; border:1px solid #b9c5b2; background:transparent; color:var(--green); font-size:12px; }
+.card-actions button.collect { background:var(--green); color:white; border-color:var(--green); }
+.empty { grid-column:1/-1; text-align:center; padding:60px 20px; color:var(--muted); background:#fffefa; border:1px dashed var(--line); line-height:2; }
+dialog { width:min(540px,90vw); border:1px solid var(--line); padding:32px; color:var(--ink); background:#fffefa; box-shadow:0 20px 80px #263b2c33; }
+dialog::backdrop { background:#1c2b2080; }
+.dialog-close { float:right; border:0; background:none; font-size:28px; color:var(--muted); }
+.dialog-symbol { font-size:76px; text-align:center; padding:22px; background:var(--pale); }
+.dialog-copy { color:var(--muted); line-height:1.9; font-size:14px; }
+footer { border-top:1px solid var(--line); padding:25px 8vw; color:var(--muted); font:11px Arial,sans-serif; letter-spacing:1px; display:flex; justify-content:space-between; gap:20px; }
+@media(max-width:760px) {
+ .topbar { padding:15px 5vw; align-items:flex-start; gap:12px; flex-direction:column; }
+ nav { width:100%; gap:15px; flex-wrap:wrap; }
+ .hero.active { grid-template-columns:1fr; padding-top:55px; }
+ .hero-art { min-height:300px; }
+ .page { padding:50px 5vw 65px; }
+ .plant-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+ .plant-card { padding:10px; }
+ .plant-visual { height:130px; font-size:56px; }
+ footer { flex-direction:column; }
+}
+@media(max-width:460px) { .plant-grid { grid-template-columns:1fr; } }
+
+/* ===== 植物水彩插画 ===== */
+
+.plant-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.plant-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+
+.plant-card:hover .plant-visual img {
+  transform: scale(1.08);
+}
+
+/* ===== 植物详情插画 ===== */
+
+.dialog-symbol {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 12px auto;
+}
+
+.dialog-symbol img {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+}
+
+/* ===== 真实植物照片 ===== */
+
+.real-plant {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.real-plant img {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  max-height: 240px;
+  object-fit: contain;
+  margin: 12px auto;
+  border-radius: 12px;
+}
+
+.real-plant .eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #829578;
+}
+
+/* =====================================================
+   《拾叶物语》横向水彩花园探索场景
+   只作用于 #explore，不改动首页、图鉴和收藏页
+   ===================================================== */
+
+.explore-page {
+  padding: 30px 4vw 48px;
+}
+
+.garden-heading {
+  text-align: center;
+  margin: 0 auto 18px;
+}
+
+.garden-heading .eyebrow {
+  margin: 0 0 7px;
+}
+
+.garden-heading h2 {
+  font-size: clamp(30px, 3.2vw, 40px);
+  margin: 0 0 6px;
+}
+
+.garden-heading p:last-child {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.garden-stage {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 1500px);
+  aspect-ratio: 16 / 8.5;
+  min-height: 590px;
+  max-height: 760px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid #dfe4d8;
+  border-radius: 5px;
+  background-color: #e9eddf;
+  background-image:
+    linear-gradient(180deg, rgba(248,246,237,.04), rgba(248,246,237,.12)),
+    url("../assets/images/garden/observation.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* 背景图还没放入时，也有柔和的临时底色 */
+.garden-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 18% 20%, rgba(255,255,255,.65), transparent 34%),
+    radial-gradient(ellipse at 78% 76%, rgba(185,205,166,.32), transparent 42%),
+    linear-gradient(180deg, #edf0e5 0%, #e6ead9 54%, #dce5cf 100%);
+}
+
+/* 每株植物是独立按钮，点击后复用原来的 openPlant() 弹窗 */
+.garden-plant {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: clamp(112px, 14vw, 205px);
+  padding: 5px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--ink);
+  background: transparent;
+  transform: translate(-50%, -50%);
+  transition: transform .22s ease, background .22s ease, border-color .22s ease;
+}
+
+.garden-plant:hover,
+.garden-plant:focus-visible {
+  z-index: 5;
+  transform: translate(-50%, calc(-50% - 5px));
+  background: rgba(255,254,248,.42);
+  border-color: rgba(101,125,101,.35);
+  outline: none;
+}
+
+.garden-plant:focus-visible {
+  box-shadow: 0 0 0 3px rgba(101,125,101,.18);
+}
+
+.garden-plant-art {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: clamp(145px, 19vw, 220px);
+}
+
+.garden-plant-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 7px 6px rgba(53,72,60,.13));
+  transition: transform .22s ease;
+}
+
+.garden-plant:hover .garden-plant-art img {
+  transform: scale(1.045);
+}
+
+.garden-tag {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 7px;
+  max-width: 100%;
+  padding: 6px 11px;
+  border: 1px solid rgba(101,125,101,.48);
+  border-radius: 4px;
+  background: rgba(255,254,248,.93);
+  box-shadow: 0 3px 10px rgba(53,72,60,.07);
+  white-space: nowrap;
+}
+
+.garden-tag strong {
+  font-family: "Noto Serif SC", "Microsoft YaHei", serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.garden-tag small {
+  color: var(--muted);
+  font: 9px Georgia, serif;
+  letter-spacing: 1px;
+}
+
+/* 单叶素材作为落叶标本展示，不伪装成从土里长出的植株 */
+.garden-ginkgo { left: 17%; top: 29%; width: clamp(112px, 13vw, 185px); }
+.garden-maple  { left: 82%; top: 29%; width: clamp(118px, 14vw, 195px); }
+.garden-ginkgo .garden-plant-art img { transform: rotate(-9deg); }
+.garden-maple .garden-plant-art img { transform: rotate(8deg); }
+.garden-ginkgo:hover .garden-plant-art img { transform: rotate(-9deg) scale(1.045); }
+.garden-maple:hover .garden-plant-art img { transform: rotate(8deg) scale(1.045); }
+
+/* 花卉与蕨叶放在草地中景，尺寸有主次但不互相遮挡 */
+.garden-cosmos { left: 17%; top: 70%; width: clamp(130px, 16vw, 220px); }
+.garden-rose   { left: 43%; top: 69%; width: clamp(135px, 17vw, 230px); }
+.garden-pansy  { left: 64%; top: 71%; width: clamp(118px, 14vw, 190px); }
+.garden-fern   { left: 85%; top: 69%; width: clamp(135px, 17vw, 225px); }
+
+.garden-hint,
+.garden-collection-link {
+  position: absolute;
+  z-index: 6;
+  bottom: 17px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid rgba(101,125,101,.35);
+  border-radius: 4px;
+  background: rgba(255,254,248,.92);
+  color: var(--ink);
+  font-size: 12px;
+  box-shadow: 0 3px 12px rgba(53,72,60,.06);
+}
+
+.garden-hint { left: 18px; pointer-events: none; }
+
+.hint-mark {
+  color: var(--green);
+  font-size: 17px;
+}
+
+.garden-collection-link {
+  right: 18px;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+
+.garden-collection-link:hover {
+  background: var(--green);
+  color: white;
+}
+
+/* 保留 main.js 依赖的 explore-grid，但不再显示旧卡片 */
+.explore-page #explore-grid {
+  display: none !important;
+}
+
+/* 平板与手机：场景改为两列植物探索卡，避免横向舞台挤压 */
+@media (max-width: 760px) {
+  .explore-page {
+    padding: 30px 5vw 48px;
+  }
+
+  .garden-stage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    aspect-ratio: auto;
+    min-height: 0;
+    max-height: none;
+    padding: 18px 12px 70px;
+    background-position: center;
+  }
+
+  .garden-plant,
+  .garden-plant:hover,
+  .garden-plant:focus-visible {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    padding: 8px 5px;
+    transform: none;
+    background: rgba(255,254,248,.55);
+    border: 1px solid rgba(101,125,101,.22);
+  }
+
+  .garden-plant-art {
+    height: 145px;
+  }
+
+  .garden-hint {
+    left: 10px;
+    bottom: 10px;
+    max-width: calc(100% - 20px);
+    font-size: 11px;
+  }
+
+  .garden-collection-link {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .garden-stage {
+    gap: 7px;
+    padding: 12px 8px 66px;
+  }
+
+  .garden-plant-art {
+    height: 125px;
+  }
+
+  .garden-tag {
+    gap: 4px;
+    padding: 5px 7px;
+  }
+
+  .garden-tag strong {
+    font-size: 12px;
+  }
+
+  .garden-tag small {
+    font-size: 8px;
+  }
+}
+
+/* 使用正式花园背景，关闭临时渐变底色 */
+.garden-stage::before {
+  display: none;
+}
+
+.garden-stage {
+  background-image: url("../assets/images/garden/observation.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* ===== 花园场景第二轮优化 ===== */
+
+/* 扩大探索页面 */
+#explore.explore-page {
+  width: min(92vw, 1450px);
+  max-width: 1450px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 扩大花园主体 */
+#explore .garden-stage {
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 2 / 1;
+  min-height: 560px;
+  max-height: 720px;
+}
+
+/* 银杏与枫叶稍微放大 */
+.garden-ginkgo,
+.garden-maple {
+  width: clamp(130px, 15vw, 210px);
+}
+
+.garden-ginkgo .garden-plant-art img {
+  transform: rotate(-9deg) scale(1.2);
+}
+
+.garden-maple .garden-plant-art img {
+  transform: rotate(8deg) scale(1.2);
+}
+
+/* 悬停时保持旋转并轻微放大 */
+.garden-ginkgo:hover .garden-plant-art img {
+  transform: rotate(-9deg) scale(1.28);
+}
+
+.garden-maple:hover .garden-plant-art img {
+  transform: rotate(8deg) scale(1.28);
+}
+
+/* 移动端继续使用原来的响应式布局 */
+@media (max-width: 760px) {
+  #explore.explore-page {
+    width: 100%;
+  }
+}
+/* ===== 花园场景第三轮优化：继续放大场景并调整植物关系 ===== */
+
+#explore.explore-page {
+  width: min(96vw, 1650px);
+  max-width: 1650px;
+  margin: 0 auto;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+#explore .garden-heading {
+  width: min(96vw, 1650px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#explore .garden-stage {
+  width: min(96vw, 1650px);
+  max-width: 1650px;
+  aspect-ratio: 16 / 7.2;
+  min-height: 650px;
+  max-height: 820px;
+  margin: 0 auto;
+}
+
+/* ===== 顶部两片叶子 ===== */
+.garden-ginkgo {
+  left: 15%;
+  top: 30%;
+  width: clamp(150px, 16vw, 250px);
+}
+
+.garden-maple {
+  left: 83%;
+  top: 29%;
+  width: clamp(150px, 16vw, 250px);
+}
+
+.garden-ginkgo .garden-plant-art img {
+  transform: rotate(-8deg) scale(1.18);
+}
+
+.garden-maple .garden-plant-art img {
+  transform: rotate(6deg) scale(1.18);
+}
+
+.garden-ginkgo:hover .garden-plant-art img {
+  transform: rotate(-8deg) scale(1.26);
+}
+
+.garden-maple:hover .garden-plant-art img {
+  transform: rotate(6deg) scale(1.26);
+}
+
+/* ===== 下方四株植物：重新拉开关系 ===== */
+.garden-cosmos {
+  left: 15%;
+  top: 76%;
+  width: clamp(150px, 16vw, 240px);
+}
+
+.garden-rose {
+  left: 41%;
+  top: 74%;
+  width: clamp(145px, 15vw, 225px);
+}
+
+.garden-pansy {
+  left: 62%;
+  top: 76%;
+  width: clamp(130px, 13vw, 200px);
+}
+
+.garden-fern {
+  left: 85%;
+  top: 74%;
+  width: clamp(150px, 16vw, 240px);
+}
+
+/* ===== 标签更清楚一点 ===== */
+.garden-tag {
+  padding: 7px 12px;
+  border-radius: 5px;
+  background: rgba(255, 254, 248, 0.95);
+  border: 1px solid rgba(101, 125, 101, 0.42);
+  box-shadow: 0 4px 10px rgba(53, 72, 60, 0.08);
+}
+
+.garden-tag strong {
+  font-size: 15px;
+}
+
+.garden-tag small {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* ===== 底部提示和按钮稍微放大 ===== */
+.garden-hint,
+.garden-collection-link {
+  bottom: 20px;
+  min-height: 42px;
+  padding: 10px 16px;
+  font-size: 13px;
+}
+
+.garden-hint {
+  left: 20px;
+}
+
+.garden-collection-link {
+  right: 20px;
+}
+
+/* ===== 平板与手机端仍然保持原响应式 ===== */
+@media (max-width: 760px) {
+  #explore.explore-page,
+  #explore .garden-heading,
+  #explore .garden-stage {
+    width: 100%;
+    max-width: none;
+  }
+}
+/* ===== 第四轮：植物空间关系优化 ===== */
+
+/* 上方两种叶片 */
+.garden-ginkgo {
+  top: 29%;
+}
+
+.garden-maple {
+  top: 29%;
+}
+
+/* 下方植物整体上移，避免标签与底部提示重叠 */
+.garden-cosmos {
+  top: 68%;
+}
+
+.garden-rose {
+  top: 68%;
+}
+
+.garden-pansy {
+  top: 69%;
+}
+
+.garden-fern {
+  top: 67%;
+}
+
+/* 底部提示框 */
+.garden-hint,
+.garden-collection-link {
+  bottom: 12px;
+}
+
+/* 植物标签保持清晰 */
+.garden-tag {
+  position: relative;
+  z-index: 3;
+}
+/* 花园收藏进度与已收集标记 */
+.garden-collection-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.garden-collection-link strong {
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.garden-plant.is-collected .garden-tag {
+  border-color: rgba(83, 105, 79, 0.75);
+  background: rgba(245, 248, 239, 0.97);
+}
+
+.garden-plant.is-collected .garden-tag::after {
+  content: "✓";
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  margin-left: 2px;
+  border-radius: 50%;
+  background: #53694F;
+  color: #fff;
+  font: 10px/1 Arial, sans-serif;
+}
+/* =====================================================
+   首页工作台启动界面（第一步：静态视觉版）
+   ===================================================== */
+
+.desk-home {
+  padding: 56px 5vw 80px;
+  min-height: calc(100vh - 150px);
+}
+
+.desk-home.active {
+  display: block;
+}
+
+.desk-scene {
+  position: relative;
+  width: min(94vw, 1400px);
+  margin: 0 auto;
+  min-height: 760px;
+  border: 1px solid #dddccf;
+  border-radius: 10px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 18%, rgba(255,255,255,.45), transparent 18%),
+    radial-gradient(circle at 78% 30%, rgba(255,255,255,.25), transparent 18%),
+    linear-gradient(180deg, #e8dcc5 0%, #dfcfb3 100%);
+  box-shadow: 0 16px 40px rgba(53,72,60,.08);
+}
+
+/* 模拟木质工作台纹理 */
+.desk-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(110, 84, 48, 0.035) 0px,
+      rgba(110, 84, 48, 0.035) 2px,
+      transparent 2px,
+      transparent 48px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      rgba(255,255,255,0.02) 0px,
+      rgba(255,255,255,0.02) 18px,
+      transparent 18px,
+      transparent 36px
+    );
+  pointer-events: none;
+}
+
+/* 中央纸张 */
+.desk-paper {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  transform: translate(-50%, -50%) rotate(-1deg);
+  width: min(46vw, 620px);
+  min-height: 430px;
+  padding: 54px 56px 62px;
+  background: #f7f3e8;
+  border: 1px solid #e2dbc8;
+  box-shadow:
+    0 10px 30px rgba(53,72,60,.08),
+    inset 0 0 0 1px rgba(255,255,255,.3);
+  z-index: 3;
+}
+
+.desk-paper::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(150, 155, 130, 0.22);
+  pointer-events: none;
+}
+
+.desk-paper h1 {
+  margin: 18px 0 18px;
+  text-align: center;
+  font-size: clamp(40px, 4vw, 64px);
+  line-height: 1.2;
+  letter-spacing: 4px;
+}
+
+.desk-paper .eyebrow {
+  text-align: center;
+  margin: 0;
+}
+
+.desk-intro {
+  margin: 0 auto;
+  max-width: 420px;
+  text-align: center;
+  color: var(--muted);
+  line-height: 2;
+  font-size: 15px;
+}
+
+.desk-entry-group {
+  position: relative;
+  margin-top: 38px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+}
+
+.desk-entry {
+  width: min(100%, 320px);
+  min-height: 52px;
+  border-radius: 4px;
+  font-size: 15px;
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 2;
+}
+
+.desk-entry.primary {
+  background: var(--green);
+  color: #fff;
+  border: 1px solid var(--green);
+}
+
+.desk-entry.primary:hover {
+  background: #536b53;
+}
+
+.desk-entry.primary span {
+  margin-left: 10px;
+}
+
+.desk-entry.secondary {
+  background: rgba(255,255,255,.82);
+  color: var(--green);
+  border: 1px solid #b7c2af;
+}
+
+.desk-entry.secondary:hover {
+  background: #f1f4ea;
+}
+
+.desk-note {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 12px;
+  color: #969d88;
+  letter-spacing: 1px;
+}
+
+/* 工具：木槌 */
+.desk-tool.hammer {
+  position: absolute;
+  left: 70px;
+  top: 120px;
+  width: 120px;
+  height: 240px;
+  transform: rotate(-18deg);
+  z-index: 1;
+}
+
+.hammer-head {
+  position: absolute;
+  top: 0;
+  left: 12px;
+  width: 94px;
+  height: 56px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #8f7355 0%, #745a41 100%);
+  box-shadow: 0 8px 14px rgba(53,72,60,.12);
+}
+
+.hammer-head::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 10px;
+  height: 9px;
+  background: rgba(255,255,255,.18);
+  border-radius: 10px;
+}
+
+.hammer-handle {
+  position: absolute;
+  top: 48px;
+  left: 50px;
+  width: 20px;
+  height: 170px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #ba9b74 0%, #967453 100%);
+}
+
+/* 工具：布料 */
+.desk-tool.cloth {
+  position: absolute;
+  left: 140px;
+  bottom: 86px;
+  width: 220px;
+  height: 150px;
+  background: linear-gradient(180deg, #f3efe3 0%, #eae3d2 100%);
+  border-radius: 12px;
+  transform: rotate(-8deg);
+  box-shadow: 0 12px 22px rgba(53,72,60,.08);
+  z-index: 1;
+}
+
+.desk-tool.cloth::before,
+.desk-tool.cloth::after {
+  content: "";
+  position: absolute;
+  background: rgba(255,255,255,.35);
+  border-radius: 999px;
+}
+
+.desk-tool.cloth::before {
+  width: 120px;
+  height: 12px;
+  left: 22px;
+  top: 34px;
+}
+
+.desk-tool.cloth::after {
+  width: 90px;
+  height: 10px;
+  right: 24px;
+  bottom: 34px;
+}
+
+/* 工具：手账 */
+.desk-tool.notebook {
+  position: absolute;
+  right: 80px;
+  top: 108px;
+  width: 200px;
+  height: 250px;
+  background: #98a586;
+  border-radius: 8px;
+  transform: rotate(7deg);
+  box-shadow: 0 12px 22px rgba(53,72,60,.09);
+  z-index: 1;
+}
+
+.notebook-page {
+  position: absolute;
+  inset: 14px;
+  background: #f4efdf;
+  border: 1px solid #ddd6c0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.notebook-page p {
+  margin: 0 0 8px;
+  font-family: Georgia, "Noto Serif SC", serif;
+  font-size: 26px;
+  color: var(--green);
+}
+
+.notebook-page span {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+/* 覆盖植物层：先做静态覆盖，下一步再做鼠标扫开 */
+.desk-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.cover-item {
+  position: absolute;
+  object-fit: contain;
+  opacity: 0.95;
+  filter: drop-shadow(0 6px 10px rgba(53,72,60,.14));
+}
+
+.cover-ginkgo {
+  width: 160px;
+  left: 29%;
+  top: 13%;
+  transform: rotate(-10deg);
+}
+
+.cover-maple {
+  width: 150px;
+  right: 25%;
+  top: 14%;
+  transform: rotate(10deg);
+}
+
+.cover-cosmos {
+  width: 180px;
+  left: 28%;
+  top: 45%;
+  transform: rotate(-8deg);
+}
+
+.cover-rose {
+  width: 150px;
+  left: 52%;
+  top: 44%;
+  transform: rotate(7deg);
+}
+
+.cover-pansy {
+  width: 132px;
+  right: 27%;
+  top: 51%;
+  transform: rotate(-5deg);
+}
+
+.cover-fern {
+  width: 150px;
+  right: 13%;
+  bottom: 14%;
+  transform: rotate(8deg);
+}
+
+/* 底部提示 */
+.desk-tip {
+  position: absolute;
+  left: 26px;
+  bottom: 24px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid rgba(101,125,101,.28);
+  background: rgba(247,243,232,.9);
+  color: var(--ink);
+  font-size: 12px;
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(53,72,60,.05);
+}
+
+.tip-icon {
+  color: var(--green);
+}
+
+/* 让首页不再使用旧 hero 布局 */
+.desk-home.hero,
+.desk-home .hero-copy,
+.desk-home .hero-art {
+  all: unset;
+}
+
+/* 响应式 */
+@media (max-width: 1024px) {
+  .desk-scene {
+    min-height: 700px;
+  }
+
+  .desk-paper {
+    width: min(80vw, 620px);
+    padding: 42px 30px 54px;
+  }
+
+  .desk-tool.hammer {
+    left: 20px;
+    top: 90px;
+    transform: scale(.88) rotate(-18deg);
+  }
+
+  .desk-tool.notebook {
+    right: 20px;
+    top: 80px;
+    transform: scale(.88) rotate(7deg);
+  }
+
+  .desk-tool.cloth {
+    left: 40px;
+    bottom: 90px;
+    transform: scale(.92) rotate(-8deg);
+  }
+
+  .cover-ginkgo { left: 18%; top: 10%; }
+  .cover-maple { right: 14%; top: 12%; }
+  .cover-cosmos { left: 18%; top: 48%; }
+  .cover-rose { left: 50%; top: 46%; }
+  .cover-pansy { right: 18%; top: 54%; }
+  .cover-fern { right: 7%; bottom: 18%; }
+}
+
+@media (max-width: 760px) {
+  .desk-home {
+    padding: 36px 5vw 55px;
+  }
+
+  .desk-scene {
+    min-height: 860px;
+  }
+
+  .desk-paper {
+    width: calc(100% - 32px);
+    top: 50%;
+    padding: 34px 20px 44px;
+  }
+
+  .desk-paper h1 {
+    font-size: 42px;
+  }
+
+  .desk-intro {
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .desk-entry {
+    width: 100%;
+  }
+
+  .desk-tool.hammer {
+    left: 8px;
+    top: 10px;
+    transform: scale(.72) rotate(-18deg);
+  }
+
+  .desk-tool.notebook {
+    right: 4px;
+    top: 18px;
+    transform: scale(.72) rotate(7deg);
+  }
+
+  .desk-tool.cloth {
+    left: 20px;
+    bottom: 28px;
+    width: 180px;
+    height: 115px;
+  }
+
+  .cover-ginkgo {
+    width: 120px;
+    left: 5%;
+    top: 10%;
+  }
+
+  .cover-maple {
+    width: 116px;
+    right: 4%;
+    top: 11%;
+  }
+
+  .cover-cosmos {
+    width: 130px;
+    left: 5%;
+    top: 47%;
+  }
+
+  .cover-rose {
+    width: 116px;
+    left: 55%;
+    top: 45%;
+  }
+
+  .cover-pansy {
+    width: 100px;
+    right: 7%;
+    top: 59%;
+  }
+
+  .cover-fern {
+    width: 115px;
+    right: 2%;
+    bottom: 18%;
+  }
+
+  .desk-tip {
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+    font-size: 11px;
+  }
+}
+/* =================================
+   工作台独立植物素材布局
+================================= */
+
+.desk-leaf-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.leaf-decor {
+    position: absolute;
+    display: block;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 7px rgba(60, 65, 45, 0.16));
+    opacity: 0.96;
+    user-select: none;
+    /* 鼠标拨动植物的动态效果 */
+    translate: var(--sweep-x, 0px) var(--sweep-y, 0px);
+    rotate: var(--sweep-rotate, 0deg);
+    transition: translate 0.18s ease-out, rotate 0.18s ease-out;
+
+}
+
+/* 银杏叶 */
+.leaf-ginkgo {
+    width: 145px;
+    left: 26%;
+    top: 13%;
+    transform: rotate(-22deg);
+}
+
+/* 枫叶 */
+.leaf-maple {
+    width: 125px;
+    right: 23%;
+    top: 13%;
+    transform: rotate(18deg);
+}
+
+/* 蕨叶 */
+.leaf-fern {
+    width: 155px;
+    right: 9%;
+    bottom: 14%;
+    transform: rotate(-18deg);
+}
+
+/* 绿色枝叶 */
+.leaf-branch {
+    width: 165px;
+    left: 7%;
+    bottom: 13%;
+    transform: rotate(22deg);
+}
+
+/* 波斯菊花瓣 */
+.leaf-cosmos {
+    width: 130px;
+    left: 27%;
+    top: 49%;
+    transform: rotate(-12deg);
+}
+
+/* 月季花瓣 */
+.leaf-rose {
+    width: 125px;
+    right: 29%;
+    top: 48%;
+    transform: rotate(15deg);
+}
+
+@media (max-width: 760px) {
+    .leaf-ginkgo { width: 95px; }
+    .leaf-maple { width: 85px; }
+    .leaf-fern { width: 105px; }
+    .leaf-branch { width: 110px; }
+    .leaf-cosmos { width: 90px; }
+    .leaf-rose { width: 85px; }
+}
+
+/* =====================================
+   拾叶物语：首页鼠标扫叶动画
+===================================== */
+
+.desk-leaf-layer {
+    pointer-events: none;
+}
+
+.leaf-decor {
+    transform:
+        translate3d(
+            var(--sweep-x, 0px),
+            var(--sweep-y, 0px),
+            0
+        )
+        rotate(
+            calc(
+                var(--base-rotate, 0deg) +
+                var(--sweep-rotate, 0deg)
+            )
+        );
+
+    transition: transform 0.12s ease-out;
+    will-change: transform;
+}
+
+/* 保留每片叶子的初始角度 */
+.leaf-ginkgo {
+    --base-rotate: -22deg;
+}
+
+.leaf-maple {
+    --base-rotate: 18deg;
+}
+
+.leaf-fern {
+    --base-rotate: -18deg;
+}
+
+.leaf-branch {
+    --base-rotate: 22deg;
+}
+
+.leaf-cosmos {
+    --base-rotate: -12deg;
+}
+
+.leaf-rose {
+    --base-rotate: 15deg;
+}
+/* =================================
+   工作台独立植物素材布局（增强版）
+   目标：数量更多、尺寸更大、覆盖更明显
+================================= */
+
+.desk-leaf-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.leaf-decor {
+    position: absolute;
+    display: block;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 10px rgba(60, 65, 45, 0.16));
+    opacity: 0.98;
+    user-select: none;
+}
+
+/* ===== 银杏叶 ===== */
+.leaf-ginkgo-a {
+    width: 170px;
+    left: 20%;
+    top: 10%;
+    --base-rotate: -22deg;
+}
+
+.leaf-ginkgo-b {
+    width: 120px;
+    left: 30%;
+    top: 22%;
+    --base-rotate: 18deg;
+}
+
+/* ===== 枫叶 ===== */
+.leaf-maple-a {
+    width: 140px;
+    right: 23%;
+    top: 12%;
+    --base-rotate: 18deg;
+}
+
+.leaf-maple-b {
+    width: 95px;
+    right: 32%;
+    top: 24%;
+    --base-rotate: -16deg;
+}
+
+/* ===== 蕨叶 ===== */
+.leaf-fern-a {
+    width: 155px;
+    right: 8%;
+    bottom: 12%;
+    --base-rotate: -18deg;
+}
+
+.leaf-fern-b {
+    width: 95px;
+    right: 18%;
+    bottom: 19%;
+    --base-rotate: 12deg;
+}
+
+/* ===== 绿色枝叶 ===== */
+.leaf-branch-a {
+    width: 170px;
+    left: 8%;
+    bottom: 14%;
+    --base-rotate: 24deg;
+}
+
+.leaf-branch-b {
+    width: 120px;
+    left: 12%;
+    bottom: 28%;
+    --base-rotate: -12deg;
+}
+
+/* ===== 波斯菊花瓣 ===== */
+.leaf-cosmos-a {
+    width: 150px;
+    left: 28%;
+    top: 47%;
+    --base-rotate: -8deg;
+}
+
+.leaf-cosmos-b {
+    width: 105px;
+    left: 33%;
+    top: 41%;
+    --base-rotate: 16deg;
+}
+
+.leaf-cosmos-c {
+    width: 88px;
+    left: 40%;
+    top: 54%;
+    --base-rotate: -18deg;
+}
+
+/* ===== 月季花瓣 ===== */
+.leaf-rose-a {
+    width: 145px;
+    right: 28%;
+    top: 49%;
+    --base-rotate: 14deg;
+}
+
+.leaf-rose-b {
+    width: 102px;
+    right: 22%;
+    top: 43%;
+    --base-rotate: -12deg;
+}
+
+.leaf-rose-c {
+    width: 88px;
+    right: 35%;
+    top: 56%;
+    --base-rotate: 18deg;
+}
+
+/* 鼠标扫开时使用的变换 */
+.leaf-decor {
+    transform:
+        translate3d(
+            var(--sweep-x, 0px),
+            var(--sweep-y, 0px),
+            0
+        )
+        rotate(
+            calc(
+                var(--base-rotate, 0deg) +
+                var(--sweep-rotate, 0deg)
+            )
+        );
+    transition: transform 0.12s ease-out;
+    will-change: transform;
+}
+
+/* 手机端 */
+@media (max-width: 760px) {
+    .leaf-ginkgo-a { width: 120px; }
+    .leaf-ginkgo-b { width: 88px; }
+
+    .leaf-maple-a { width: 105px; }
+    .leaf-maple-b { width: 72px; }
+
+    .leaf-fern-a { width: 110px; }
+    .leaf-fern-b { width: 72px; }
+
+    .leaf-branch-a { width: 115px; }
+    .leaf-branch-b { width: 85px; }
+
+    .leaf-cosmos-a { width: 95px; }
+    .leaf-cosmos-b { width: 75px; }
+    .leaf-cosmos-c { width: 62px; }
+
+    .leaf-rose-a { width: 95px; }
+    .leaf-rose-b { width: 72px; }
+    .leaf-rose-c { width: 60px; }
+}
+/* ===== 拾叶物语：工作台植物布局第二版 ===== */
+
+/* 银杏叶：左侧主体 */
+.leaf-ginkgo-a {
+    width: 190px;
+    left: 9%;
+    top: 25%;
+}
+
+.leaf-ginkgo-b {
+    width: 125px;
+    left: 21%;
+    top: 42%;
+}
+
+/* 枫叶：上方区域 */
+.leaf-maple-a {
+    width: 145px;
+    right: 20%;
+    top: 7%;
+}
+
+.leaf-maple-b {
+    width: 95px;
+    right: 38%;
+    top: 7%;
+}
+
+/* 波斯菊花瓣：左下区域 */
+.leaf-cosmos-a {
+    width: 125px;
+    left: 5%;
+    top: 54%;
+}
+
+.leaf-cosmos-b {
+    width: 95px;
+    left: 14%;
+    top: 68%;
+}
+
+.leaf-cosmos-c {
+    width: 75px;
+    left: 25%;
+    top: 73%;
+}
+
+/* 月季花瓣：右下区域 */
+.leaf-rose-a {
+    width: 130px;
+    right: 5%;
+    bottom: 17%;
+}
+
+.leaf-rose-b {
+    width: 100px;
+    right: 13%;
+    bottom: 30%;
+}
+
+.leaf-rose-c {
+    width: 75px;
+    right: 23%;
+    bottom: 9%;
+}
+
+/* 蕨叶：右侧主体 */
+.leaf-fern-a {
+    width: 170px;
+    right: 7%;
+    bottom: 9%;
+}
+
+.leaf-fern-b {
+    width: 105px;
+    right: 17%;
+    bottom: 23%;
+}
+
+/* 绿色枝叶：左下角 */
+.leaf-branch-a {
+    width: 175px;
+    left: 8%;
+    bottom: 12%;
+}
+
+.leaf-branch-b {
+    width: 115px;
+    left: 17%;
+    bottom: 24%;
+}
+
+/* =================================
+   拾叶物语 · 工作台新增植物布局
+   ================================= */
+
+/* 尤加利枝：左上角，大型枝叶 */
+.leaf-eucalyptus {
+    width: 190px;
+    left: 3%;
+    top: 7%;
+    transform: rotate(-20deg);
+}
+
+/* 薰衣草：右上角 */
+.leaf-lavender {
+    width: 125px;
+    right: 5%;
+    top: 8%;
+    transform: rotate(16deg);
+}
+
+/* 勿忘我：右侧 */
+.leaf-forget {
+    width: 130px;
+    right: 2%;
+    top: 42%;
+    transform: rotate(-12deg);
+}
+
+/* 小雏菊：左侧 */
+.leaf-daisy {
+    width: 135px;
+    left: 2%;
+    top: 43%;
+    transform: rotate(12deg);
+}
+
+/* 橄榄枝：左下角 */
+.leaf-olive {
+    width: 175px;
+    left: 4%;
+    bottom: 6%;
+    transform: rotate(-18deg);
+}
+
+/* 干草穗：右下角 */
+.leaf-grass {
+    width: 145px;
+    right: 5%;
+    bottom: 6%;
+    transform: rotate(15deg);
+}
+
+/* 三叶草：左上偏中 */
+.leaf-clover {
+    width: 95px;
+    left: 20%;
+    top: 5%;
+    transform: rotate(25deg);
+}
+
+/* 粉色花枝：左下偏中 */
+.leaf-blossom {
+    width: 125px;
+    left: 23%;
+    bottom: 7%;
+    transform: rotate(-15deg);
+}
+
+/* 白色绣球：右上偏中 */
+.leaf-hydrangea {
+    width: 115px;
+    right: 22%;
+    top: 5%;
+    transform: rotate(12deg);
+}
+
+/* 黄色野花：右下偏中 */
+.leaf-wildflower {
+    width: 110px;
+    right: 22%;
+    bottom: 8%;
+    transform: rotate(-10deg);
+}
+
+
+
+/* =========================================================
+   拾叶物语 · 20 张透明底植物素材兼容布局
+   这些元素全部位于 #desk-leaf-layer 中，可参与鼠标扫开动画
+========================================================= */
+#desk-leaf-layer .leaf-decor {
+  position: absolute;
+  height: auto;
+  object-fit: contain;
+  opacity: .98;
+  filter: drop-shadow(0 6px 9px rgba(60, 65, 45, .17));
+  user-select: none;
+  pointer-events: none;
+}
+
+/* 三株完整花草：分布在工作台边缘 */
+.leaf-new-cosmos-plant {
+  width: 150px; left: 3%; top: 39%; --base-rotate: -8deg;
+}
+.leaf-new-rose-plant {
+  width: 160px; right: 3%; top: 39%; --base-rotate: 10deg;
+}
+.leaf-new-pansy-plant {
+  width: 130px; left: 28%; bottom: 2%; --base-rotate: -12deg;
+}
+
+/* 叶片主体 */
+.leaf-new-ginkgo {
+  width: 150px; left: 17%; top: 12%; --base-rotate: -20deg;
+}
+.leaf-new-maple {
+  width: 135px; right: 20%; top: 7%; --base-rotate: 16deg;
+}
+.leaf-new-fern {
+  width: 150px; right: 7%; bottom: 8%; --base-rotate: -16deg;
+}
+.leaf-new-eucalyptus {
+  width: 175px; left: 2%; top: 5%; --base-rotate: -18deg;
+}
+.leaf-new-olive {
+  width: 155px; left: 5%; bottom: 7%; --base-rotate: 16deg;
+}
+.leaf-new-ivy {
+  width: 115px; left: 15%; bottom: 24%; --base-rotate: -12deg;
+}
+.leaf-new-skeleton {
+  width: 105px; right: 27%; bottom: 5%; --base-rotate: 12deg;
+}
+.leaf-new-clover {
+  width: 92px; left: 28%; top: 4%; --base-rotate: 20deg;
+}
+
+/* 花枝与花瓣：围绕主纸张形成自然散落效果 */
+.leaf-new-daisy {
+  width: 135px; left: 2%; top: 48%; --base-rotate: 10deg;
+}
+.leaf-new-forget {
+  width: 125px; right: 2%; top: 49%; --base-rotate: -12deg;
+}
+.leaf-new-babysbreath {
+  width: 115px; left: 34%; top: 6%; --base-rotate: 8deg;
+}
+.leaf-new-lavender {
+  width: 125px; right: 5%; top: 7%; --base-rotate: 15deg;
+}
+.leaf-new-grass {
+  width: 140px; right: 6%; bottom: 5%; --base-rotate: 14deg;
+}
+.leaf-new-hydrangea {
+  width: 112px; right: 24%; top: 22%; --base-rotate: 10deg;
+}
+.leaf-new-wildflower {
+  width: 105px; right: 22%; bottom: 11%; --base-rotate: -10deg;
+}
+.leaf-new-cosmos-petals {
+  width: 130px; left: 30%; bottom: 12%; --base-rotate: -10deg;
+}
+.leaf-new-rose-petals {
+  width: 130px; right: 30%; bottom: 12%; --base-rotate: 12deg;
+}
+
+/* 小屏幕下缩小植物，避免遮挡过多 */
+@media (max-width: 760px) {
+  .leaf-new-cosmos-plant, .leaf-new-rose-plant { width: 100px; }
+  .leaf-new-pansy-plant { width: 90px; }
+  .leaf-new-ginkgo, .leaf-new-maple, .leaf-new-fern,
+  .leaf-new-eucalyptus, .leaf-new-olive { width: 100px; }
+  .leaf-new-ivy, .leaf-new-skeleton, .leaf-new-clover,
+  .leaf-new-daisy, .leaf-new-forget, .leaf-new-babysbreath,
+  .leaf-new-lavender, .leaf-new-grass, .leaf-new-hydrangea,
+  .leaf-new-wildflower, .leaf-new-cosmos-petals,
+  .leaf-new-rose-petals { width: 78px; }
+}
+
+/* =================================
+   拾叶物语：首页植物密集覆盖布局
+================================= */
+
+.desk-scene {
+  position: relative;
+  isolation: isolate;
+}
+
+/* 植物覆盖层 */
+.desk-leaf-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* 每一片独立植物 */
+.leaf-piece {
+  position: absolute;
+  display: block;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.98;
+  filter: drop-shadow(0 5px 7px rgba(60,65,45,.17));
+  user-select: none;
+}
+
+
+#desk-leaf-layer {
+  z-index: 30;
+}
+
+#desk-leaf-layer .leaf-piece {
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  transform: translate(-50%, -50%) rotate(calc(var(--tilt) + var(--sweep-rotate, 0deg)));
+  translate: var(--sweep-x, 0px) var(--sweep-y, 0px);
+  transition: translate .55s cubic-bezier(.2,.8,.2,1), transform .55s ease;
+}
+
+@media (max-width: 1100px) {
+  #desk-leaf-layer .leaf-piece { width: calc(var(--size) * .76); }
+}
+
+@media (max-width: 760px) {
+  #desk-leaf-layer .leaf-piece {
+    left: calc(50% + (var(--x) - 50%) * 2.1);
+    top: var(--y);
+    width: calc(var(--size) * .52);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #desk-leaf-layer .leaf-piece { translate: none; rotate: none; transition: none; }
+}
+
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .desk-scene.exploring .desk-entry:not(.discovered):not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* 工作台随浏览器可用空间展开 */
+.desk-home {
+  padding: 10px 1vw;
+}
+
+.desk-scene {
+  width: 100%;
+  min-height: max(650px, calc(100svh - 96px));
+}
+
+@media (min-width: 1101px) {
+  .desk-paper {
+    width: min(56vw, 920px);
+    top: 51%;
+    padding-block: clamp(36px, 6vh, 94px);
+  }
+
+  .desk-paper h1 { font-size: clamp(52px, 4.6vw, 82px); }
+  .desk-entry { width: min(100%, 390px); }
+  .desk-intro { font-size: 16px; max-width: 500px; }
+
+  #desk-leaf-layer .leaf-piece {
+    left: calc(50% + (var(--x) - 50%) * 1.16);
+    width: calc(var(--size) * 1.18);
+  }
+}
+
+@media (min-width: 1600px) {
+  #desk-leaf-layer .leaf-piece { width: calc(var(--size) * 1.4); }
+}
+
+@media (max-width: 760px) {
+  .desk-scene { min-height: max(740px, calc(100svh - 125px)); }
+}
+
+/* 探索、图鉴与收藏共用首页木纹和工具 */
+#explore.explore-page, #guide, #collection {
+  width: 100%;
+  max-width: none;
+  padding: 10px 1vw;
+}
+.inner-desk {
+  display: grid;
+  place-items: center;
+  padding: clamp(24px, 4vh, 58px) 0;
+}
+.inner-desk .hammer { left: 1%; }
+.inner-desk .notebook { right: 1%; }
+.inner-desk .cloth { left: 2%; }
+.album-sheet, #plant-dialog {
+  background: #f7f3e8;
+  border: 1px solid #e2dbc8;
+  outline: 1px solid #969b8238;
+  outline-offset: -13px;
+  box-shadow: 0 12px 32px #493b2521;
+}
+.album-sheet {
+  position: relative;
+  z-index: 3;
+  width: min(76%, 1190px);
+  padding: 36px clamp(28px, 3vw, 54px) 42px;
+}
+.album-sheet::before, .album-sheet::after {
+  content: "";
+  position: absolute;
+  width: min(17vw, 245px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  background: center / contain no-repeat;
+  filter: drop-shadow(0 5px 6px #493b2526);
+}
+.album-sheet::before {
+  top: -30px;
+  left: -10%;
+  background-image: url("../assets/images/intro-leaves/green-branch.png");
+  transform: rotate(32deg);
+}
+.album-sheet::after {
+  right: -12%;
+  bottom: 0;
+  background-image: url("../assets/images/intro-leaves/fern-frond.png");
+  transform: rotate(18deg);
+}
+#explore .garden-heading, .album-sheet .section-heading {
+  width: 100%;
+  margin: 0 auto 22px;
+  text-align: center;
+}
+.album-sheet .eyebrow { margin: 0; }
+.album-sheet h2 { font-size: clamp(30px, 3vw, 46px); letter-spacing: 4px; margin: 10px 0; }
+.album-sheet .section-heading p:last-child, .album-sheet .garden-heading p:last-child {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #677565;
+}
+#explore .garden-stage {
+  width: 100%;
+  max-width: none;
+  min-height: max(650px, calc(100svh - 96px));
+  max-height: none;
+  aspect-ratio: auto;
+  border-radius: 10px;
+  background: #e5ead6 url("../assets/images/garden/observation.png") center / cover no-repeat;
+  box-shadow: 0 16px 40px #35483c14;
+}
+#explore .garden-heading {
+  position: absolute;
+  top: 7%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  z-index: 1;
+  color: var(--ink);
+  text-shadow: 0 1px 6px #fff;
+}
+.garden-heading .eyebrow { color: #54684e; }
+#explore .garden-plant-art {
+  grid-template: 100% / 100%;
+  height: clamp(145px, 21vh, 240px);
+}
+#explore .garden-plant-art img { min-height: 0; }
+@media(max-width: 760px) {
+  #explore .garden-stage {
+    min-height: max(740px, calc(100svh - 125px));
+    padding: 108px 12px 72px;
+    grid-template-rows: repeat(3, 1fr);
+    align-items: center;
+  }
+  #explore .garden-heading { top: 20px; }
+  #explore .garden-heading h2 { font-size: 30px; }
+  #explore .garden-plant {
+    inset: auto;
+    width: 100%;
+    background: transparent;
+    border: none;
+  }
+  #explore .garden-hint { display: none; }
+  #explore .garden-collection-link { right: 50%; transform: translateX(50%); white-space: nowrap; }
+}
+.album-sheet .plant-card {
+  display: flex;
+  flex-direction: column;
+  border-color: #ded8c5;
+  background: #fffdf5;
+  box-shadow: 0 5px 12px #493b250a;
+}
+.album-sheet .plant-visual, #plant-dialog .dialog-symbol { background: #f5f1e5; }
+.album-sheet .plant-visual { height: clamp(132px, 17vh, 184px); }
+.album-sheet .plant-card p { flex: 1; margin-bottom: 0; color: #63715f; }
+.album-sheet .empty {
+  background: transparent;
+  border: 0;
+  padding: 90px 0 65px;
+}
+.album-sheet:has(.empty) { max-width: 850px; }
+@media(max-width: 1050px) {
+  .album-sheet { width: 90%; }
+  .album-sheet .plant-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width: 760px) {
+  .inner-desk { min-height: calc(100svh - 145px); }
+  .album-sheet { width: 94%; padding: 35px 20px; }
+  .album-sheet::after { bottom: -20px; right: -5%; }
+  .album-sheet::before { left: -5%; top: -14px; }
+  #explore .garden-stage { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 4px; }
+  #explore .garden-plant-art { height: 112px; }
+  #explore .garden-tag small { display: none; }
+  #explore .garden-collection-link { width: auto; }
+}
+@media(max-width: 580px) {
+  .album-sheet .plant-grid { grid-template-columns: 1fr; }
+}
+.inner-desk .notebook {
+  width: min(10vw, 200px);
+  height: min(13vw, 250px);
+  right: 1%;
+}
+.inner-desk .notebook-page { inset: 9%; font-size: clamp(13px, 1.25vw, 23px); }
+.inner-desk .notebook-page span { letter-spacing: 1px; }
+#collection-grid:has(.plant-card:only-child) { grid-template-columns: minmax(0, 340px); justify-content: center; }
+@media(max-width: 1050px) {
+  .inner-desk .desk-tool { display: none; }
+}
+.inner-desk .notebook-page p { font-size: inherit; }
+.inner-desk .notebook-page span { font-size: clamp(8px, .72vw, 12px); }
+
+
+
+/* 植株的定位点为根部，标签独立于枝叶动画。 */
+#explore .garden-stage {
+  display: block;
+  container-type: size;
+  height: max(650px, calc(100svh - 96px));
+  background-size: 100% 100%;
+  padding: 0;
+}
+.garden-ginkgo { --left: 22%; --base: 50%; --size: 45; }
+.garden-maple { --left: 81%; --base: 46%; --size: 42; }
+.garden-cosmos { --left: 11%; --base: 82%; --size: 31; }
+.garden-rose { --left: 36%; --base: 71%; --size: 30; }
+.garden-pansy { --left: 58%; --base: 89%; --size: 21; }
+.garden-fern { --left: 74%; --base: 71%; --size: 23; }
+#explore .garden-plant {
+  position: absolute;
+  left: var(--left);
+  top: var(--base);
+  width: min(calc(var(--size) * 1cqh), calc(var(--size) * .59cqw));
+  aspect-ratio: 1;
+  transform: translate(-50%, -92%);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 45%;
+}
+#explore .garden-plant-art {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 92%;
+  transition: filter .3s;
+}
+#explore .garden-plant-art::before {
+  content: "";
+  position: absolute;
+  inset: 88% 21% 3%;
+  background: radial-gradient(ellipse, #34461f58, transparent 70%);
+}
+#explore .garden-plant-art img {
+  position: relative;
+  transform: none;
+  filter: none;
+  mask-image: linear-gradient(black 88%, transparent 98%);
+}
+#explore .garden-tag {
+  position: absolute;
+  top: 93%;
+  padding: 5px 10px;
+  background: #fffdf2ed;
+}
+@media (hover: hover) {
+  #explore .garden-plant:hover .garden-plant-art {
+    filter: brightness(1.09) drop-shadow(0 0 9px #fff9cfed);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #explore .garden-plant:is(:hover,:focus-visible) .garden-plant-art {
+    animation: garden-breeze 2.4s ease-in-out infinite;
+  }
+  @keyframes garden-breeze {
+    0%, 100% { transform: rotate(0); }
+    28% { transform: rotate(-2deg); }
+    73% { transform: rotate(1.6deg); }
+  }
+}
+@media(max-width: 760px) {
+  #explore .garden-stage { height: max(740px, calc(100svh - 125px)); background-size: 165% 100%; background-position: 62% center; }
+  #explore .garden-plant { width: min(calc(var(--size) * .72cqh), calc(var(--size) * 1.1cqw)); }
+  .garden-ginkgo { --left: 24%; --base: 41%; }
+  .garden-maple { --left: 77%; --base: 38%; }
+  .garden-cosmos { --left: 18%; --base: 69%; }
+  .garden-rose { --left: 49%; --base: 59%; }
+  .garden-pansy { --left: 43%; --base: 83%; --size: 27; }
+  .garden-fern { --left: 82%; --base: 73%; --size: 30; }
+}
+
+
+
+/* 按每种植株的根部对齐地面 */
+#explore .garden-rose img { transform: translateY(5%); }
+#explore .garden-pansy img { transform: translateY(16%); }
+#explore .garden-fern img { transform: translateY(9%); }
+
+/* 植物标本手札 */
+.guide-tools, #guide-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.guide-tools {
+  margin: 0 auto 24px;
+  max-width: 1100px;
+  padding-block: 14px;
+  border-block: 1px solid #d9d6bf;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+#guide-search, #guide-filters button {
+  background: #fffcf3;
+  border: 1px solid #ced2be;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  padding: 10px 15px;
+}
+#guide-search { flex: 1; min-width: 0; }
+#guide-filters [aria-pressed="true"] { color: white; background: var(--green); }
+#guide-count { font-size: 13px; color: #64705c; }
+#guide-grid .plant-card {
+  cursor: pointer;
+  padding: 19px;
+  background: repeating-linear-gradient(2deg,#997e4505 0 1px,transparent 1px 4px), #fffdf5;
+  box-shadow: 1px 3px 8px #57432612;
+}
+#guide-grid .plant-visual {
+  position: relative;
+  background: radial-gradient(ellipse,#f2eedc99,transparent 72%);
+  overflow: visible;
+}
+#guide-grid .plant-visual::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  width: 66px;
+  height: 19px;
+  transform: rotate(-6deg);
+  background: repeating-linear-gradient(87deg,#cab98933 0 2px,transparent 2px 4px), #e2d5aa94;
+}
+#guide-grid .plant-card:nth-child(even) .plant-visual::after { transform: rotate(5deg); }
+#guide-grid h3 { padding-top: 12px; border-top: 1px dashed #d3cfba; letter-spacing: 2px; }
+#guide-grid .latin { color: #767657; font-size: 14px; }
+#guide-grid .card-actions button { border-radius: 4px; font-size: 14px; }
+#guide-grid .collect[aria-pressed="true"] { color: #425a42; background: #e5ebdc; }
+.guide-sprig {
+  height: 65px;
+  margin: 18px auto -22px;
+  background: url("../assets/images/intro-leaves/green-branch.png") center / contain no-repeat;
+  transform: rotate(65deg);
+  width: 75px;
+}
+#dialog-content { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+#dialog-content > :not(div) { grid-column: 1/-1; margin: 0; }
+#dialog-content .dialog-symbol, #dialog-content .real-plant { margin: 0; padding: 0; min-width: 0; }
+#dialog-content img { width: 100%; height: clamp(105px,19vh,160px); object-fit: contain; margin: 0; }
+#dialog-content .real-plant p { display:none; }
+#dialog-content h2 { font-size: 30px; }
+#dialog-content h3 { font-size: 15px; color: #54694e; }
+#dialog-content .dialog-copy { color: #536152; line-height: 1.65; }
+#plant-dialog .dialog-close { position: sticky; top: 0; z-index: 2; background: #f7f3e8; border-radius: 50%; }
+@media(max-width: 760px) {
+  #guide-search { flex-basis: 100%; }
+  .guide-tools { gap: 10px; }
+  #guide-filters button { padding: 9px; }
+  #plant-dialog { padding: 22px; }
+}
+
+/* 图鉴内页与棉布体验 */
+.journal {
+  width: min(94%, 1000px);
+  margin: auto;
+  padding: 28px 3vw 64px;
+  line-height: 1.9;
+}
+.journal-nav, .profile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.journal-nav { border-bottom: 1px solid #d6d3bf; padding-bottom: 16px; }
+.journal-nav button, .back-link {
+  padding: 6px 0;
+  border: none;
+  color: #53664d;
+  background: transparent;
+}
+.journal-nav button:hover, .back-link:hover { text-decoration: underline; }
+.journal-nav button:first-child, .profile div { margin-right: auto; }
+.profile { margin-top: 28px; }
+.profile p, .profile h2 { margin: 0; }
+.profile em { font: italic 22px Georgia, serif; color: #697554; }
+.journal .eyebrow { color: #786543; }
+.journal h3 { font: 26px Georgia,serif; margin: 36px 0 8px; border-top: 1px solid #d6d3bf; padding-top: 24px; }
+.study-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3%; margin-top: 24px; }
+.study-pair figure { margin: 0; min-width: 0; }
+.study-pair img { width: 100%; aspect-ratio: 1; display: block; object-fit: contain; background: white; }
+.study-pair img[src$="-print.png"] { aspect-ratio: 512 / 500; margin-block: 1.172%; }
+.study-pair figcaption { margin-top: 10px; font-size: 14px; color: #675c46; }
+.close-study img { aspect-ratio: 1.65; object-fit: cover; }
+@media(max-width: 650px) {
+  .journal-nav { gap: 8px; font-size: 14px; justify-content: space-between; }
+  .journal-nav button:first-child { width: 100%; text-align: left; }
+  .profile h2 { font-size: 30px; }
+  .profile em { font-size: 17px; }
+  .study-pair:not(.close-study) { grid-template-columns: 1fr; gap: 22px; }
+  .close-study img { aspect-ratio: 1; }
+  .journal .primary, .journal .secondary { padding: 12px; }
+}
+
+
+#sound-toggle {border:1px solid #939e84;border-radius:2em;padding:.35em .85em;white-space:nowrap;}
+#sound-toggle[aria-pressed="true"] {background:#e2e9d9;color:#35492d;}
+
+.garden-arrow{position:absolute;top:48%;z-index:12;border:1px solid #bec5a8;border-radius:50%;width:42px;height:42px;background:#fbf7e7ed;color:#536949;font:30px/1 Georgia;cursor:pointer}.garden-arrow.prev{left:1%}.garden-arrow.next{right:1%}
+#home .desk-entry{font-family:Georgia,"Songti SC",serif;border:1px solid #a8aa8c;border-radius:3px 13px 4px 9px;box-shadow:1px 3px 5px #59463122;letter-spacing:.08em}
+#home .desk-entry::before{content:"❧";margin-right:.45em;color:inherit}#home .desk-entry:nth-child(2)::before{content:"❀"}#home .desk-entry:nth-child(3)::before{content:"❦"}
+
+.profile-specimen{width:clamp(64px,10vw,125px);height:clamp(64px,10vw,125px);object-fit:contain}
+#guide-grid .plant-visual::after{display:none}
+#guide-grid .plant-visual img,.profile-specimen{object-fit:contain;filter:drop-shadow(1px 2px 2px #46321d26)}
+
+#collection.collection-space-page {
+  width: 100%;
+  max-width: none;
+  min-height: calc(100svh - 76px);
+  padding: 0 !important;
+  overflow: hidden;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(255,255,255,.88) 0%, rgba(255,250,241,.5) 42%, transparent 72%),
+    linear-gradient(145deg, #f8eee5 0%, #f5e9df 48%, #f9f1e9 100%);
+}
+#collection .collection-space-shell {
+  position: relative;
+  width: 100%;
+  min-height: max(760px, calc(100svh - 76px));
+  overflow: hidden;
+  isolation: isolate;
+}
+#collection .collection-space-shell::before,
+#collection .collection-space-shell::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(42px);
+  z-index: 0;
+}
+#collection .collection-space-shell::before {
+  width: 38vw; height: 24vw; left: -12vw; top: 25%;
+  background: rgba(255,255,255,.42);
+}
+#collection .collection-space-shell::after {
+  width: 32vw; height: 22vw; right: -10vw; bottom: 2%;
+  background: rgba(255,236,219,.42);
+}
+#collection .collection-space-heading {
+  position: absolute;
+  z-index: 20;
+  top: clamp(34px, 7vh, 76px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90%, 520px);
+  text-align: center;
+  pointer-events: none;
+}
+#collection .collection-space-heading .eyebrow {
+  margin: 0 0 10px;
+  color: #77795d;
+  letter-spacing: 5px;
+  font: 12px Georgia, serif;
+}
+#collection .collection-space-heading h2 {
+  margin: 0;
+  color: #314a3a;
+  font-family: Georgia, "Noto Serif SC", serif;
+  font-size: clamp(34px, 3.2vw, 48px);
+  letter-spacing: 5px;
+  line-height: 1.35;
+}
+#collection .collection-heading-ornament {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  color: #8b9274;
+}
+#collection .collection-heading-ornament span {
+  width: 62px; height: 1px;
+  background: linear-gradient(90deg, transparent, #a6a98c);
+}
+#collection .collection-heading-ornament span:last-child {
+  transform: rotate(180deg);
+}
+#collection .collection-heading-ornament i {
+  font: normal 20px Georgia, serif;
+}
+#collection .collection-space-root {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-height: 100%;
+  max-width: none;
+  margin: 0;
+  display: block;
+  perspective: 1200px;
+  perspective-origin: 50% 48%;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  z-index: 2;
+}
+#collection .collection-space-root.is-dragging { cursor: grabbing; }
+#collection .collection-space-camera {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform .12s ease-out;
+}
+#collection .collection-space-root.is-dragging .collection-space-camera {
+  transition: none;
+}
+#collection .collection-plant {
+  --plant-x: 50%;
+  --plant-y: 50%;
+  --plant-z: 0px;
+  --plant-size: 170px;
+  --plant-rotate: 0deg;
+  position: absolute;
+  left: var(--plant-x);
+  top: var(--plant-y);
+  width: var(--plant-size);
+  height: var(--plant-size);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) scale(var(--plant-scale)) rotate(var(--plant-rotate));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 14px 13px rgba(76,66,48,.12));
+  animation: collectionFloat var(--float-duration, 7s) ease-in-out var(--float-delay, 0s) infinite;
+  transition: filter .35s ease, opacity .35s ease;
+}
+#collection .collection-plant img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  filter: saturate(.96);
+  transition: transform .45s cubic-bezier(.2,.7,.2,1), filter .45s ease;
+}
+#collection .collection-plant:hover {
+  z-index: 30;
+  filter: drop-shadow(0 22px 20px rgba(76,66,48,.2));
+}
+#collection .collection-plant:hover img {
+  transform: scale(1.09) translateY(-5px);
+}
+#collection .collection-plant:focus-visible {
+  outline: 2px solid #7e9276;
+  outline-offset: 12px;
+  border-radius: 50%;
+}
+@keyframes collectionFloat {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: -11px; }
+}
+#collection .collection-space-hint,
+#collection .collection-space-count {
+  position: absolute;
+  z-index: 25;
+  bottom: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 17px;
+  border: 1px solid rgba(255,255,255,.78);
+  border-radius: 999px;
+  background: rgba(255,252,246,.78);
+  box-shadow: 0 5px 18px rgba(87,72,51,.06);
+  color: #53634e;
+  font-family: Georgia, "Noto Serif SC", serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  backdrop-filter: blur(12px);
+}
+#collection .collection-space-hint { left: 32px; }
+#collection .collection-space-count { right: 32px; font-size: 15px; }
+#collection .collection-space-count strong { font-weight: 600; }
+#collection .hint-mouse {
+  display: inline-grid; place-items: center;
+  width: 22px; height: 22px;
+  border: 1px solid #819078;
+  border-radius: 50%;
+  font-size: 14px;
+}
+#collection .collection-empty {
+  position: absolute;
+  left: 50%; top: 55%;
+  transform: translate(-50%,-50%);
+  width: min(90%, 420px);
+  text-align: center;
+  color: #68745f;
+  line-height: 2;
+}
+#collection .collection-empty button {
+  margin-top: 12px;
+  padding: 10px 24px;
+  border: 1px solid #8c9a7e;
+  background: rgba(255,255,255,.58);
+  color: #405743;
+  border-radius: 2px;
+}
+#collection .collection-detail {
+  position: absolute;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+  align-items: center;
+  gap: clamp(22px, 5vw, 80px);
+  padding: clamp(90px, 13vh, 140px) clamp(7vw, 11vw, 180px) 90px;
+  background: rgba(248,241,232,.93);
+  backdrop-filter: blur(18px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .35s ease, visibility .35s ease;
+}
+#collection .collection-detail.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+#collection .collection-detail-visual {
+  min-width: 0;
+  height: min(62vh, 600px);
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+#collection .collection-detail-visual::before {
+  content: "";
+  position: absolute;
+  width: min(36vw, 500px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.92), rgba(255,255,255,0) 70%);
+}
+#collection .collection-detail-visual img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 22px rgba(67,68,46,.14));
+  animation: collectionReveal .65s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes collectionReveal {
+  from { opacity: 0; transform: translateY(18px) scale(.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+#collection .collection-detail-copy {
+  max-height: min(68vh, 650px);
+  overflow-y: auto;
+  padding: 8px 4px 8px 0;
+  color: #405544;
+}
+#collection .collection-detail-copy .eyebrow {
+  color: #929576;
+  letter-spacing: 3px;
+  font: 11px Georgia, serif;
+}
+#collection .collection-detail-copy h2 {
+  margin: 10px 0 22px;
+  font-size: clamp(34px, 3vw, 48px);
+  color: #344b3c;
+  letter-spacing: 3px;
+}
+#collection .collection-detail-copy h3 {
+  margin: 18px 0 6px;
+  font-size: 17px;
+  color: #536c55;
+  font-weight: 600;
+}
+#collection .collection-detail-copy p:not(.eyebrow) {
+  margin: 0;
+  color: #687568;
+  font-size: 14px;
+  line-height: 2;
+}
+#collection .collection-detail-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+#collection .collection-detail-actions button {
+  padding: 11px 22px;
+  border: 1px solid #8c9b84;
+  background: transparent;
+  color: #425a46;
+}
+#collection .collection-detail-actions button.primary {
+  background: #657e68;
+  color: #fff;
+  border-color: #657e68;
+}
+#collection .collection-detail-close {
+  position: absolute;
+  right: clamp(24px, 5vw, 76px);
+  top: clamp(28px, 5vh, 58px);
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: #657568;
+  font-size: 34px;
+  font-weight: 200;
+  cursor: pointer;
+}
+#collection .collection-plant.is-muted {
+  opacity: .12;
+  filter: blur(2px);
+  pointer-events: none;
+}
+#collection .collection-plant.is-selected {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  #collection .collection-space-shell { min-height: calc(100svh - 76px); }
+  #collection .collection-space-heading { top: 28px; }
+  #collection .collection-space-heading h2 { font-size: 34px; }
+  #collection .collection-plant { width: calc(var(--plant-size) * .78); height: calc(var(--plant-size) * .78); }
+  #collection .collection-space-hint { left: 12px; bottom: 14px; font-size: 11px; }
+  #collection .collection-space-count { right: 12px; bottom: 14px; font-size: 12px; }
+  #collection .collection-detail {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(180px, 34vh) 1fr;
+    gap: 8px;
+    padding: 76px 24px 26px;
+    overflow-y: auto;
+  }
+  #collection .collection-detail-visual { height: 32vh; }
+  #collection .collection-detail-copy { max-height: none; }
+  #collection .collection-detail-copy h2 { font-size: 32px; margin-bottom: 10px; }
+  #collection .collection-detail-copy h3 { margin-top: 12px; }
+  #collection .collection-detail-copy p:not(.eyebrow) { font-size: 13px; }
+  #collection .collection-detail-close { top: 16px; right: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #collection .collection-plant { animation: none; }
+  #collection .collection-detail,
+  #collection .collection-plant img { transition: none; }
+}
+
+#collection .collection-plant{touch-action:none;cursor:grab} #collection .collection-plant:active{cursor:grabbing}

@@ -1,0 +1,322 @@
+#workshop {
+  padding: 0 3vw 14px;
+  max-width: 1800px;
+  margin: auto;
+}
+.studio-head, .studio-bottom, #studio-progress, #swatches {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.studio-head { padding: 18px 0; gap: 3vw; }
+.studio-head h2 { font-size: 27px; letter-spacing: 3px; margin: 0; }
+.studio-head .eyebrow { margin: 5px 0 0; font-size: 10px; letter-spacing: 2px; color: #787551; }
+#studio-progress {
+  list-style: none;
+  flex: 1;
+  margin: 0 0 0 3vw;
+  padding: 0;
+  gap: 5px;
+}
+#studio-progress li {
+  flex: 1;
+  font-size: 13px;
+  color: #87877a;
+  padding: 7px 0;
+  border-bottom: 3px solid #dfdfd2;
+}
+#studio-progress .done { border-color: #a6b59c; color: var(--green); }
+#studio-progress [aria-current] { border-color: var(--green); font-weight: bold; color: var(--ink); }
+.studio-layout {
+  display: grid;
+  grid-template-columns: clamp(205px,18vw,285px) 1fr clamp(148px,13vw,210px);
+  gap: 16px;
+  min-height: max(508px,calc(100svh - 258px));
+}
+.studio-panel {
+  padding: clamp(12px,1.3vw,24px);
+  background: #fffdf6;
+  border: 1px solid #dfdece;
+  border-radius: 8px;
+}
+.studio-panel h3 {
+  font: 19px Georgia,serif;
+  letter-spacing: 2px;
+  border-bottom: 1px solid #e6e2d6;
+  padding-bottom: 13px;
+  margin: 0 0 14px;
+}
+#studio-plants { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; height: calc(100% - 52px); }
+.studio-panel button, #swatches button {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: var(--ink);
+  font-size: 14px;
+}
+#studio-plants button {
+  position: relative;
+  background: #faf8ef;
+  border-color: #e9e5d6;
+  padding: 8px 3px;
+}
+#studio-plants img { display: block; width: 100%; height: clamp(68px,10vh,120px); object-fit: contain; margin-bottom: 8px; }
+#studio-plants small { position: absolute; right: 5px; top: 4px; color: #a1715d; }
+#studio-plants button[aria-pressed=true], #swatches button[aria-pressed=true] {
+  background: #e8edde;
+  border-color: #647e5c;
+  box-shadow: inset 0 0 0 1px #647e5c;
+}
+.studio-panel button:enabled:hover, #swatches button:hover { background-color: #edf0e5; outline: 1px solid #9da98b; }
+.studio-desk {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 5% 28px;
+  border-radius: 8px;
+  background: linear-gradient(#f3e0c37a,#f3e0c37a),url("../assets/images/studio/wood.webp") center/cover;
+  box-shadow: inset 0 0 30px #80562326;
+}
+#swatches { background: #fffdf5; padding: 4px; border-radius: 8px; gap: 4px; box-shadow: 0 3px 8px #60462322; }
+#swatches button { display: flex; align-items: center; gap: 9px; padding: 6px 15px; }
+#swatches button::before { content:""; width: 23px; height: 23px; border-radius: 50%; border: 1px solid #c9baa2; }
+[data-fabric=cotton]::before, #studio-canvas[data-cloth=cotton] {
+  background: linear-gradient(#fffdf650,#fffdf650),url("../assets/images/studio/cotton.webp") center/320px;
+}
+[data-fabric=linen]::before, #studio-canvas[data-cloth=linen] {
+  background: linear-gradient(#e7d3b640,#e7d3b640),url("../assets/images/studio/linen.webp") center/480px;
+}
+#cloth-board {
+  position: relative;
+  display: block;
+  width: min(100%,max(510px,calc((100svh - 380px) * 1.33333)));
+  height: auto;
+  aspect-ratio: 4/3;
+  box-shadow: none;
+  outline: none;
+  outline-offset: -10px;
+}
+.studio-tools { display: flex; flex-direction: column; gap: 4px; }
+.studio-tools button { text-align: left; padding: 8px; }
+.studio-tools span { font-size: 21px; display: inline-block; width: 34px; vertical-align: middle; }
+#workshop button:disabled { opacity: .48; cursor: not-allowed; }
+#workshop .studio-mallet { text-align: center; margin-top: auto; border-top: 1px solid #e2dfcf; opacity: .85; }
+.studio-mallet img { display: block; width: min(80%,100px); margin: auto; mix-blend-mode: multiply; }
+.studio-tools small { text-align: center; color: #767968; line-height: 1.6; }
+.studio-bottom { padding: 14px 0 0; }
+.studio-bottom p { margin: 0 auto 0 0; color: #62705d; font-size: 14px; }
+.studio-bottom button { padding: 12px 20px; font-size: 14px; }
+@media(max-width:1000px) {
+  .studio-head { flex-wrap: wrap; gap: 14px; }
+  #studio-progress { flex-basis: 100%; margin: 0; }
+  .studio-layout { grid-template-columns: 180px minmax(0,1fr); min-height: auto; }
+  .studio-tools { grid-column: 1/-1; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .studio-tools h3 { display: none; }
+  .studio-tools span { width: auto; margin-right: 5px; }
+  .studio-mallet img { display: inline; width: 34px; vertical-align: middle; }
+  .studio-tools small { width: 100%; }
+  .studio-bottom { flex-wrap: wrap; }
+}
+@media(max-width:680px) {
+  .studio-layout { display: flex; flex-direction: column; gap: 10px; }
+  #studio-plants { grid-template-columns: repeat(3,1fr); gap: 5px; }
+  #studio-plants img { height: 43px; margin-bottom: 2px; }
+  #studio-progress li { font-size: 11px; text-align: center; }
+  .studio-head h2 { font-size: 21px; }
+  .studio-head .eyebrow { letter-spacing: 1px; }
+  .studio-panel h3 { font-size: 16px; margin-bottom: 6px; padding-bottom: 6px; }
+  .studio-bottom p { width: 100%; }
+  .studio-bottom button { padding: 11px; }
+  .studio-tools { justify-content: center; }
+  .studio-desk { padding: 14px 5% 20px; gap: 12px; }
+}
+@media(min-width:1001px) and (max-height:850px) {
+  .studio-head { padding: 12px 0; }
+  .studio-tools { gap: 2px; padding: 12px 15px; }
+  .studio-tools button { padding: 5px 8px; line-height: 23px; }
+  .studio-tools h3 { margin-bottom: 6px; }
+  .studio-mallet img { width: 77px; }
+  .studio-desk { gap: 14px; padding-block: 14px 20px; }
+  #studio-plants img { height: 68px; }
+}
+
+.studio-link { color: #486547; font-weight: 600; }
+@media(max-width: 500px) {
+  .topbar nav { gap: 4px; justify-content: space-between; }
+  .topbar .nav-link { font-size: 12px; }
+}
+#studio-canvas { display:block; width:100%; height:auto; }
+#arrangement { position:absolute; inset:0; touch-action:none; overflow:hidden; }
+#studio-plants button { touch-action:none; cursor:grab; }
+#arrangement button {
+  position:absolute;
+  padding:0;
+  border:0;
+  background:transparent;
+  aspect-ratio:1;
+  transform:translate(-50%,-50%) rotate(var(--angle));
+  cursor:grab;
+}
+#arrangement button[aria-pressed=true] { outline:1px dashed #526d48; outline-offset:-1px; }
+#arrangement img { display:block; width:100%; height:100%; object-fit:contain; pointer-events:none; }
+.studio-ghost { position:fixed; pointer-events:none; z-index:100; transform:translate(-50%,-50%); object-fit:contain; opacity:.85; }
+.adjust { display:flex; align-items:center; justify-content:space-between; font-size:14px; gap:4px; }
+.adjust button { font-size:19px; padding:4px 7px; }
+#studio-plants, #arrangement { user-select:none; }
+.studio-tools button:disabled { cursor:not-allowed; }
+@media(max-width:1000px) { .studio-tools .adjust { margin:0 5px; } }
+
+
+#studio-groups {
+  display:flex;
+  padding:3px;
+  margin:0 0 10px;
+  border-radius:6px;
+  background:#eeeede;
+}
+#studio-groups button { flex:1; padding:7px 0; color:#52614c; }
+#studio-groups button[aria-pressed=true] { color:white; background:#62795e; }
+#studio-plants { height:calc(100% - 106px); grid-template-rows:repeat(3,1fr); }
+#studio-plants img { height:clamp(52px,8vh,100px); margin-bottom:5px; }
+#arrangement img, #studio-plants img { filter:drop-shadow(1px 2px 2px #46321d26); }
+@media(max-width:680px) {
+  #studio-plants { height:auto; grid-template-rows:repeat(2,1fr); }
+  #studio-plants img { height:42px; }
+}
+.path-links {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin:12px auto;
+}
+.path-links button, .path-links input {
+  border:1px solid #b9c2ae;
+  background:#fffdf4ef;
+  border-radius:5px;
+  color:#465b45;
+  padding:8px 13px;
+  font-size:14px;
+}
+.path-links button:hover, .path-links button[aria-pressed=true], #download-print, #reveal:enabled {
+  background:#617a5e;
+  color:white;
+}
+#explore .garden-heading { z-index:7; top:3%; }
+#zones { margin:6px auto; }
+#zones button { padding:6px 10px; }
+#dialog-content .secondary { grid-column:1/-1; }
+#collection-grid .plant-visual, #guide-grid .plant-visual { padding:8px; }
+#collection-grid .plant-visual img, #guide-grid .plant-visual img { filter:drop-shadow(1px 3px 3px #58432621); }
+.studio-tools .path-links { margin:0; gap:3px; }
+.studio-tools .path-links button { padding:4px; font-size:12px; }
+#workshop .studio-mallet:enabled { background:#edf2e5; opacity:1; }
+#workshop[data-mode] #arrangement { pointer-events:none; opacity:.28; transition:opacity .5s; }
+#workshop[data-mode=finished] #arrangement { opacity:0; }
+#workshop[data-mode] .studio-bottom button, #print-actions[hidden] { display:none; }
+#workshop[data-mode] .studio-panel, #workshop[data-mode] #swatches { opacity:.55; }
+#workshop[data-mode=printing] canvas { touch-action:none; cursor:crosshair; }
+#workshop[data-mode] .studio-bottom p { margin:auto; }
+#workshop[data-mode] #studio-canvas { outline:none; }
+@media(max-width:760px) {
+  #explore .garden-heading { top:5px; }
+  #zones button { font-size:12px; }
+  #explore .garden-heading h2 { margin:3px; }
+}
+
+#explore .garden-stage.courtyard { background-image:url("../assets/images/garden/herb-courtyard.png"); }
+#explore .courtyard .garden-ginkgo { --left:18%; --base:55%; }
+#explore .courtyard .garden-maple { --left:79%; --base:57%; }
+#explore .courtyard .garden-rose { --left:30%; --base:79%; }
+#explore .courtyard .garden-pansy { --left:63%; --base:82%; }
+#explore .courtyard .garden-fern { --left:87%; --base:80%; }
+.harvest-bar {
+  display:flex; align-items:center; gap:8px; position:absolute; z-index:8;
+  bottom:14px; left:50%; transform:translateX(-50%); white-space:nowrap;
+  padding:5px; background:#fffaf0f5; border-radius:8px; box-shadow:0 4px 16px #40352233;
+}
+#explore .harvest-bar .garden-collection-link { position:static; transform:none; background:none; border:0; box-shadow:none; color:#405b45; }
+#basket-open { padding:12px 18px; }
+#basket { background:#fbf8ef; max-height:88svh; }
+#basket h2 { font-size:30px; }
+#basket-list { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+#basket-list label { position:relative; text-align:center; padding:12px 4px; border:1px solid #dedaca; border-radius:6px; cursor:pointer; font-size:14px; }
+#basket-list label:has(:checked) { background:#e9eede; border-color:#62795e; }
+#basket-list img { display:block; width:100%; height:65px; object-fit:contain; margin-bottom:5px; }
+#basket-list input { position:absolute; left:4px; top:4px; accent-color:#56724d; }
+#basket-go:enabled { background:#536e50; color:white; }
+#basket-go:disabled { opacity:.6; cursor:default; }
+#striker { display:none; position:absolute; left:75%; top:40%; width:clamp(78px,24%,150px); transform:translate(-72%,-27%); pointer-events:none; z-index:4; filter:drop-shadow(2px 5px 4px #482b1538); }
+#striker img { width:100%; display:block; transform-origin:15% 85%; clip-path:polygon(54% 13%,64% 4%,70% 3%,95% 23%,97% 28%,88% 40%,82% 43%,71% 35%,13% 97%,7% 97%,4% 94%,4% 89%,61% 27%,54% 22%); }
+#workshop[data-mode=printing] #striker { display:block; }
+#workshop[data-mode=printing] #studio-canvas { cursor:none; }
+#workshop[data-mode=printing] #arrangement { opacity:.16; filter:grayscale(1); }
+@media(max-width:760px) {
+  #explore .courtyard .garden-ginkgo { --left:24%; --base:42%; }
+  #explore .courtyard .garden-maple { --left:76%; --base:39%; }
+  #explore .courtyard .garden-rose { --left:49%; --base:60%; }
+  #explore .courtyard .garden-pansy { --left:47%; --base:82%; }
+  #explore .courtyard .garden-fern { --left:82%; --base:70%; }
+  #basket-open, #explore .harvest-bar .garden-collection-link { padding:8px; font-size:12px; gap:3px; }
+  #basket { padding:18px; }
+}
+@media(min-width:761px) {
+  #explore .garden-stage:not(.courtyard) .garden-pansy { --base:81%; --left:61%; }
+}
+@media(max-width:760px) {
+  #explore .garden-stage .garden-pansy { --base:79%; }
+}
+#studio-canvas[data-cloth=shirt] { background:url("../assets/images/studio/shirt.webp") center/100% 100%; }
+#studio-canvas[data-cloth=bag] { background:url("../assets/images/studio/bag.webp") center/100% 100%; }
+#studio-canvas[data-cloth=postcard] { background:url("../assets/images/studio/postcard.webp") center/100% 100%; }
+#swatches { flex-wrap:wrap; justify-content:center; }
+#swatches button { padding:6px 10px; }
+#swatches [data-fabric=shirt]::before,#swatches [data-fabric=bag]::before,#swatches [data-fabric=postcard]::before { display:none; }
+.carrier-label { color:#514a36; font-size:14px; margin-bottom:-8px; }
+#cloth-board:has([data-cloth=shirt]),#cloth-board:has([data-cloth=bag]),#cloth-board:has([data-cloth=postcard]) { outline:none; }
+#workshop:not([data-mode]) #cloth-board:has([data-cloth=shirt],[data-cloth=bag],[data-cloth=postcard]) #arrangement { outline:1px dashed #81735788; }
+#striker img { clip-path:none; }
+#striker { transform:translate(-82%,-30%); }
+.size-control { display:grid; grid-template-columns:1fr auto; gap:4px; padding:4px 8px; font-size:14px; }
+.size-control input,.size-control small { grid-column:span 2; width:100%; accent-color:#647b60; }
+.size-control small { text-align:justify; text-align-last:justify; font-size:11px; }
+#mirror-piece[aria-pressed=true] { background:#dce8d6; }
+#shelf { width:min(570px,92vw); background:#faf8ee; max-height:80vh; }
+#shelf h2 { font-size:26px; }
+#shelf-list div { display:flex; gap:8px; align-items:center; border-top:1px solid #d8d5bf; padding:10px 0; font-size:14px; }
+#shelf-list span { flex:1; overflow-wrap:anywhere; }
+#shelf-list button { border:1px solid #b5bea7; color:#52674e; background:#fffdf5; border-radius:4px; padding:7px; }
+@media(max-width:680px) { #swatches button { font-size:12px; padding:5px 7px; } .size-control { max-width:150px; } }
+
+#cloth-board:has([data-cloth=shirt]) #arrangement {overflow:visible;clip-path:polygon(-34.04255319148936% -12.765957446808512%,2.127659574468085% -44.68085106382979%,34.04255319148936% -59.57446808510639%,51.06382978723405% -53.19148936170213%,68.08510638297872% -59.57446808510639%,100% -44.68085106382979%,134.04255319148936% -12.765957446808512%,114.8936170212766% 25.531914893617024%,102.1276595744681% 17.02127659574468%,104.25531914893618% 140.4255319148936%,-4.25531914893617% 140.4255319148936%,-2.127659574468085% 17.02127659574468%,-14.893617021276597% 25.531914893617024%);outline:none!important}
+#studio-canvas[data-cloth=cotton]{background:url("../assets/images/studio/cotton-board.webp") center/100% 100%}
+#studio-canvas[data-cloth=linen]{background:url("../assets/images/studio/linen-board.webp") center/100% 100%}
+
+
+#explore .garden-stage.wetland{background-image:url("../assets/images/garden/wetland.png")}
+#explore .wetland .garden-maple{--size:27;--left:81%;--base:53%}#explore .wetland .garden-cosmos{--left:14%;--base:82%}#explore .wetland .garden-fern{--left:86%;--base:80%}
+@media(max-width:760px){#explore .wetland .garden-maple{--base:40%}#explore .wetland .garden-fern{--base:72%}}
+
+@media(min-width:761px){#explore .garden-stage.wetland .garden-pansy{--left:74%;--base:88%}}
+
+#explore .garden-mugwort{--left:55%;--base:60%;--size:22}#explore .courtyard .garden-mugwort{--left:44%;--base:62%}#explore .wetland .garden-mugwort{--left:66%;--base:58%}
+@media(max-width:760px){#explore .garden-stage .garden-mugwort{--left:69%;--base:54%;--size:19}}
+.studio-panel:has(#studio-plants){display:flex;flex-direction:column;min-height:0;min-width:0}
+#studio-plants{min-height:0;height:auto;flex:1 1 0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable;scrollbar-color:#aab49b #f7f4e9;align-content:start;grid-template-rows:none;grid-auto-rows:max-content}
+@media(min-width:681px){.studio-panel:has(#studio-plants){contain:size}}
+@media(max-width:680px){#studio-plants{flex:none;height:clamp(140px,23svh,205px)}#studio-plants button{touch-action:pan-y}}
+/* Match the planted groups to the distance of their bank or flower bed. */
+#explore .wetland .garden-ginkgo{--size:36}
+#explore .wetland .garden-maple{--size:21}
+#explore .wetland .garden-cosmos{--size:25}
+#explore .wetland .garden-rose{--size:21}
+#explore .wetland .garden-pansy{--size:18}
+#explore .wetland .garden-fern{--size:20}
+#explore .garden-mugwort{--size:17;--left:46%;--base:61%}
+#explore .courtyard .garden-mugwort{--left:34%;--base:65%;--size:18}
+#explore .wetland .garden-mugwort{--left:68%;--base:52%;--size:20}
+#explore .wetland .garden-plant-art img,#explore .garden-mugwort .garden-plant-art img{transform:none;mask-image:linear-gradient(#000 85%,#000d 94%,transparent 100%)}
+#explore .wetland .garden-plant-art::before,#explore .garden-mugwort .garden-plant-art::before{background:none}
+@media(max-width:760px){#explore .garden-stage .garden-mugwort{--left:64%;--base:52%;--size:17}}
