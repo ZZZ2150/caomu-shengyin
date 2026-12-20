@@ -20,12 +20,12 @@ function gardenZone(zone) {
     button.querySelector("small").textContent = plant.english.split(" ")[0].toUpperCase();
     const image = button.querySelector("img");
     const artFolder = selectedParts.has(id) ? "landscape/" : "";
-    image.src = "assets/images/garden/"+artFolder+id+".png";
+    image.src = "assets/light/garden/"+artFolder+id+".webp";
     image.alt = plant.name;
     button.classList.toggle("is-collected",isCollected(id));
   });
 }
-gardenZone(0);
+// The first visit to the garden initializes its images.
 function visitGarden(id) {
   gardenZone(gardenBeds.findIndex(bed=>bed.includes(id)));
   showPage("explore");
@@ -233,7 +233,7 @@ function openBasket(preferred) {
   const owned = [...collected].reverse().map(id => plants.find(p => p.id === id)).filter(Boolean);
   basketList.innerHTML = owned.map((p,index) => `
     <label><input type="checkbox" value="${p.id}" ${(preferred ? preferred === p.id : index < 3) ? "checked" : ""}>
-      <img src="${p.printPartImage || p.specimen}" alt="">${p.name}</label>`).join("");
+      <img src="${thumbnail(p.printPartImage || p.specimen)}" alt="">${p.name}</label>`).join("");
   document.getElementById("basket-tip").textContent = owned.length
     ? "勾选要带到布面上的植物，可跨花园混搭。"
     : "采集篮还是空的。点击花园中的植物，选择「收集到采集篮」。";

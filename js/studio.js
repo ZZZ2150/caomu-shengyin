@@ -72,7 +72,7 @@ function showMaterials(group) {
     .sort((a,b) => Number(isCollected(b.plantId || b.id)) - Number(isCollected(a.plantId || a.id)));
   plantTray.innerHTML = visible.map(p => `
     <button data-id="${p.id}" aria-pressed="${studioState.plantId === p.id}">
-      <img src="${p.image}" draggable="false" alt="">
+      <img src="${thumbnail(p.image)}" draggable="false" alt="">
       ${p.name}${p.part ? " · "+p.part : ""}</button>`).join("");
 }
 groups.onclick = event => {

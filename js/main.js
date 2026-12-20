@@ -8,6 +8,7 @@ function showPage(id) {
     page.classList.toggle("active", page === target);
   });
   gardenSound.page(id);
+  if (id === "explore" && !gardenSlots[0].dataset.plant) gardenZone(0);
   renderAll();
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -59,13 +60,17 @@ function resetGuide() {
   search.focus();
 }
 
+function thumbnail(path) {
+  return path.replace("assets/images/", "assets/light/").replace(/\.png$/, ".webp");
+}
+
 function cardHTML(plant, mode) {
   const collectedAlready = isCollected(plant.id);
   const collectButton = mode === "collection" ? `<button class="collect" onclick="takePlant('${plant.id}')">带入工坊</button>` :
     `<button class="collect" aria-pressed="${collectedAlready}" onclick="toggleCollect('${plant.id}')">${collectedAlready ? "取消收藏" : "＋ 收藏"}</button>`;
   return `<article class="plant-card" data-plant="${plant.id}">
   <div class="plant-visual">
-  <img src="${plant.specimen}" alt="${plant.name}">
+  <img loading="lazy" decoding="async" src="${thumbnail(plant.specimen)}" alt="${plant.name}">
 </div>
     <h3>${plant.name}</h3><div class="latin">${plant.english} · ${plant.category}</div>
     <p>${plant.description}</p>
@@ -75,11 +80,12 @@ function cardHTML(plant, mode) {
   </article>`;
 }
 function renderAll() {
-  document.getElementById("explore-grid").innerHTML = plants.map(p=>cardHTML(p,"explore")).join("");
-  renderGuide();
+  const activePage = document.querySelector(".page.active")?.id;
+  if (activePage === "explore") document.getElementById("explore-grid").innerHTML = plants.map(p=>cardHTML(p,"explore")).join("");
+  if (activePage === "guide") renderGuide();
   const owned = plants.filter(p=>isCollected(p.id));
   document.getElementById("nav-count").textContent = owned.length;
-  collectionSpace(owned);
+  if (activePage === "collection") collectionSpace(owned);
 
   // 同步花园右下角的收藏进度
   const gardenLink = document.querySelector(".garden-collection-link");

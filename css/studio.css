@@ -226,7 +226,7 @@
   #explore .garden-heading h2 { margin:3px; }
 }
 
-#explore .garden-stage.courtyard { background-image:url("../assets/images/garden/herb-courtyard.png"); }
+#explore .garden-stage.courtyard { background-image:url("../assets/light/garden/herb-courtyard.webp"); }
 #explore .courtyard .garden-ginkgo { --left:18%; --base:55%; }
 #explore .courtyard .garden-maple { --left:79%; --base:57%; }
 #explore .courtyard .garden-rose { --left:30%; --base:79%; }
@@ -295,7 +295,7 @@
 #studio-canvas[data-cloth=linen]{background:url("../assets/images/studio/linen-board.webp") center/100% 100%}
 
 
-#explore .garden-stage.wetland{background-image:url("../assets/images/garden/wetland.png")}
+#explore .garden-stage.wetland{background-image:url("../assets/light/garden/wetland.webp")}
 #explore .wetland .garden-maple{--size:27;--left:81%;--base:53%}#explore .wetland .garden-cosmos{--left:14%;--base:82%}#explore .wetland .garden-fern{--left:86%;--base:80%}
 @media(max-width:760px){#explore .wetland .garden-maple{--base:40%}#explore .wetland .garden-fern{--base:72%}}
 
