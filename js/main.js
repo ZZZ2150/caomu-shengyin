@@ -1,5 +1,9 @@
 const STORAGE_KEY = "shiyewuyu-collected-v1";
-let collected = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+let collected = [];
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  if (Array.isArray(saved)) collected = saved;
+} catch { /* Storage can be disabled in embedded browsers. */ }
 
 function showPage(id) {
   const target = document.getElementById(id);
@@ -13,7 +17,7 @@ function showPage(id) {
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function saveCollected() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(collected));
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(collected)); } catch { /* keep session state */ }
   renderAll();
 }
 function isCollected(id) { return collected.includes(id); }
@@ -149,13 +153,44 @@ renderAll();
   const pieces = Array.from(layer.querySelectorAll(".leaf-piece"), element => ({
     element, x: 0, y: 0, angle: 0
   }));
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
   const entries = [...scene.querySelectorAll(".desk-entry")];
   scene.classList.add("exploring");
   const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
 
+  let contact, lastTap, suppressUntil = 0;
+  const note = scene.querySelector(".desk-note");
+  if (navigator.maxTouchPoints) note.textContent = "滑动拨开花叶 · 轻点进入 · 双击空白处复位";
+  scene.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse" || !e.isPrimary) return;
+    contact = { id:e.pointerId, x:e.clientX, y:e.clientY, moved:false };
+    suppressUntil = 0;
+  });
+  scene.addEventListener("pointercancel", () => { contact = null; });
+  scene.addEventListener("pointerup", e => {
+    if (!contact || contact.id !== e.pointerId) return;
+    if (contact.moved) {
+      suppressUntil = performance.now()+450;
+      lastTap = null;
+    } else if (!e.target.closest("button,a")) {
+      if (lastTap && e.timeStamp-lastTap.timeStamp < 350 &&
+          Math.hypot(e.clientX-lastTap.clientX,e.clientY-lastTap.clientY)<32) {
+        resetDesk(); lastTap = null;
+      } else lastTap = e;
+    }
+    contact = null;
+  });
+  scene.addEventListener("click", e => {
+    if (e.detail && performance.now()<suppressUntil) {
+      e.preventDefault(); e.stopImmediatePropagation();
+    }
+  },true);
   scene.addEventListener("pointermove", event => {
-    if (reducedMotion.matches) return;
+    if (event.pointerType !== "mouse") {
+      if (!contact || contact.id !== event.pointerId) return;
+      if (!contact.moved && Math.hypot(event.clientX-contact.x,event.clientY-contact.y)<6) return;
+      contact.moved = true;
+    }
     for (const entry of entries) {
       const box = entry.getBoundingClientRect();
       if (event.pointerType === "touch" ||
@@ -164,12 +199,13 @@ renderAll();
         entry.classList.add("discovered");
       }
     }
-    if (event.pointerType === "touch") return;
+
 
     const bounds = layer.getBoundingClientRect();
     const scale = Math.min(1.45, Math.max(1, bounds.width / 1190));
     const radius = Math.min(242 * scale, bounds.width * .36);
     let swept = 0;
+    const changed = [];
     for (const piece of pieces) {
       const { element } = piece;
       // Use the destination center so rapid events don't accumulate against a lagging transition.
@@ -193,6 +229,10 @@ renderAll();
       }
       piece.angle = clamp(piece.angle + Math.sign(dx) * strength * 1.4, 18);
 
+      changed.push(piece);
+    }
+    for (const piece of changed) {
+      const element = piece.element;
       element.style.setProperty("--sweep-x", piece.x + "px");
       element.style.setProperty("--sweep-y", piece.y + "px");
       element.style.setProperty("--sweep-rotate", piece.angle + "deg");
@@ -202,6 +242,9 @@ renderAll();
 
   scene.addEventListener("dblclick", event => {
     if (event.target.closest("button, a")) return;
+    resetDesk();
+  });
+  function resetDesk() {
     entries.forEach(entry => entry.classList.remove("discovered"));
 
     for (const piece of pieces) {
@@ -210,7 +253,7 @@ renderAll();
       piece.element.style.removeProperty("--sweep-y");
       piece.element.style.removeProperty("--sweep-rotate");
     }
-  });
+  }
 })();
 
 

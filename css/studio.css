@@ -320,3 +320,85 @@
 #explore .wetland .garden-plant-art img,#explore .garden-mugwort .garden-plant-art img{transform:none;mask-image:linear-gradient(#000 85%,#000d 94%,transparent 100%)}
 #explore .wetland .garden-plant-art::before,#explore .garden-mugwort .garden-plant-art::before{background:none}
 @media(max-width:760px){#explore .garden-stage .garden-mugwort{--left:64%;--base:52%;--size:17}}
+/* Touch worktop: keep pointer gestures on the leaves, not the page. */
+#home .desk-scene { touch-action: pinch-zoom; -webkit-user-select:none; user-select:none; }
+#desk-leaf-layer img { -webkit-user-drag:none; }
+@media (pointer:coarse), (max-width:1100px) {
+  #home #desk-leaf-layer .leaf-piece {
+    translate:none;
+    transform:translate(-50%,-50%) translate(var(--sweep-x,0px),var(--sweep-y,0px)) rotate(calc(var(--tilt) + var(--sweep-rotate,0deg)));
+    transition:transform .22s ease-out;
+  }
+  #studio-plants button { touch-action:pan-y; }
+  .garden-tag { white-space:nowrap; min-width:max-content; }
+  #explore .garden-plant-art { display:block; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #home #desk-leaf-layer .leaf-piece { transition:none; }
+}
+@media(max-width:760px) {
+  .topbar {padding:9px 12px 4px;gap:4px;position:relative;min-height:0}
+  .topbar .brand {font-size:19px}
+  .topbar .brand span {font-size:8px;letter-spacing:2px}
+  .topbar nav {gap:0;flex-wrap:nowrap;justify-content:space-between}
+  .topbar nav .nav-link {font-size:clamp(12px,3.5vw,14px);min-height:40px;white-space:nowrap}
+  .topbar nav #sound-toggle {position:absolute;right:12px;top:9px;min-height:32px;font-size:12px}
+  #home .desk-scene, #explore .garden-stage {min-height:550px;height:calc(100vh - 114px);height:calc(100svh - 114px)}
+  #home .desk-paper {padding:24px 16px}
+  #home .desk-entry-group {margin:18px auto;gap:10px}
+  #home .desk-note {font-size:12px;margin-top:14px}
+  #home .desk-intro {font-size:13px;line-height:1.65}
+  #home .desk-entry {min-height:43px;padding:10px}
+  #explore .garden-tag {font-size:12px;padding:4px 7px}
+}
+@supports not (width: 1cqw) {
+  #explore .garden-stage .garden-plant {width:calc(var(--size) * .78vw)}
+}
+@media(max-height:540px) and (pointer:coarse) {
+  #home .desk-scene {min-height:0;height:calc(100vh - 108px);height:calc(100svh - 108px)}
+  #home .desk-paper {width:75%;padding:14px}
+  #home .desk-intro, #home .eyebrow {display:none}
+  #home .desk-paper h1 {font-size:30px;margin:6px}
+  #home .desk-entry-group {display:flex;flex-direction:row;gap:5px;margin:10px auto}
+  #home .desk-entry {font-size:13px;min-width:0;padding:6px;width:32%}
+  #home #desk-leaf-layer .leaf-piece {width:calc(var(--size) * .38)}
+}
+@media(pointer:coarse) {
+ #explore .garden-tag small {display:none}
+ #explore .garden-tag {pointer-events:auto}
+ #explore .garden-stage.courtyard .garden-pansy {--base:78%}
+}
+@media(max-width:760px) and (max-height:710px) {
+ #explore .garden-stage {min-height:490px}
+ #explore .garden-heading .eyebrow {display:none}
+ #explore .garden-heading h2 {font-size:20px}
+ #explore .garden-stage .garden-pansy {--base:74%}
+ #explore .harvest-bar {bottom:4px;padding:3px}
+ #home .desk-scene {min-height:490px}
+}
+@media(max-height:540px) and (pointer:coarse) {
+ .topbar {min-height:0;padding:3px 2vw;flex-direction:row;align-items:center;gap:4px}
+ .topbar .brand {font-size:16px;white-space:nowrap}
+ .topbar .brand span {display:none}
+ .topbar nav {width:78%;flex-wrap:nowrap;justify-content:space-between;gap:0}
+ .topbar nav .nav-link,.topbar nav #sound-toggle {position:static;font-size:12px;white-space:nowrap}
+ #home .desk-paper {min-height:0;top:50%}
+ #home .desk-scene,#explore .garden-stage {min-height:240px;height:calc(100vh - 72px);height:calc(100svh - 72px)}
+ #explore .garden-heading {top:0}
+ #explore .garden-heading h2,#explore .eyebrow {display:none}
+ #explore .garden-stage .garden-plant {width:calc(var(--size) * .84cqh)}
+ #explore .garden-stage .garden-tag {font-size:11px;padding:2px 5px;top:85%}
+ #explore .garden-stage .garden-pansy {--base:74%}
+ #explore .harvest-bar {bottom:2px;padding:2px}
+ #explore .harvest-bar button,#explore .harvest-bar .garden-collection-link {padding:5px;font-size:12px}
+}
+@media(max-width:760px) and (max-height:710px) and (orientation:portrait) {
+ #explore .garden-stage .garden-rose {--base:56%;--left:43%}
+ #explore .garden-stage .garden-pansy {--size:20;--base:76%;--left:50%}
+}
+@media(min-width:761px) and (pointer:coarse) {
+ #explore .garden-stage.courtyard .garden-ginkgo {--left:15%;--base:49%}
+}
+@media(max-height:540px) and (pointer:coarse) {
+ #explore .garden-stage:not(.courtyard) .garden-pansy, #explore .garden-stage.courtyard .garden-pansy {--base:70%;--left:61%}
+}

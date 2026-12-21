@@ -6,6 +6,14 @@ const gardenBeds=[originalSlots,newSlots,wetlandSlots];
 let currentZone=0;
 function gardenZone(zone) {
   currentZone=zone;
+  const stage = document.querySelector(".garden-stage");
+  const name = ["observation","herb-courtyard","wetland"][zone];
+  stage.style.removeProperty("background-image");
+  const background = new Image();
+  background.onerror = () => {
+    if (currentZone === zone) stage.style.backgroundImage = "url(assets/images/garden/"+name+".png)";
+  };
+  background.src = "assets/light/garden/"+name+".webp";
   document.querySelector(".garden-stage").classList.toggle("wetland",zone===2);
   gardenSound.garden(zone);
   document.querySelector(".garden-stage").classList.toggle("courtyard", zone === 1);
@@ -20,6 +28,10 @@ function gardenZone(zone) {
     button.querySelector("small").textContent = plant.english.split(" ")[0].toUpperCase();
     const image = button.querySelector("img");
     const artFolder = selectedParts.has(id) ? "landscape/" : "";
+    image.onerror = () => {
+      image.onerror = null;
+      image.src = "assets/images/garden/"+artFolder+id+".png";
+    };
     image.src = "assets/light/garden/"+artFolder+id+".webp";
     image.alt = plant.name;
     button.classList.toggle("is-collected",isCollected(id));
@@ -262,7 +274,7 @@ basketGo.onclick = () => {
     const count = Math.min(columns,ids.length-row*columns);
     pieces.push(bounded({id, size, angle:0, x:100*(i%columns+.5)/count, y:100*(row+.5)/rows}));
   });
-  updateStudio({pieces,selected:pieces.length-1,plantId:ids.at(-1)},"已铺好采集的植物。调整位置后，点击木槌开始敲拓。");
+  updateStudio({pieces,selected:pieces.length-1,plantId:ids[ids.length-1]},"已铺好采集的植物。调整位置后，点击木槌开始敲拓。");
 };
 
 // 用局部明暗差提取叶脉与瓣缘，再按织物纤维和压力分布生成断续印痕。

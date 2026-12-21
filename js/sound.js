@@ -1,7 +1,8 @@
 const gardenSound = (() => {
   const button = document.getElementById("sound-toggle");
   const key = "shiyewuyu-sound-v1";
-  let enabled = localStorage.getItem(key) === "on";
+  let enabled = false;
+  try { enabled = localStorage.getItem(key) === "on"; } catch {}
   let ctx, output, noise, timer, bed;
   let scene = "home", beat = 0, lastSweep = -Infinity;
   let previousSweep;
@@ -129,7 +130,7 @@ const gardenSound = (() => {
   }
   button.onclick = async () => {
     enabled = !enabled;
-    localStorage.setItem(key,enabled ? "on" : "off");
+    try { localStorage.setItem(key,enabled ? "on" : "off"); } catch {}
     label();
     if (enabled) {
       await unlock();

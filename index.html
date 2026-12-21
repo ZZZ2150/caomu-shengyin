@@ -4,8 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>草木生印 · BOTANICAL IMPRESSIONS</title>
-  <link rel="stylesheet" href="css/style.css?v=light1">
-  <link rel="stylesheet" href="css/studio.css?v=light1">
+  <script>
+    // A failed dependency must not leave a silent, unresponsive navigation bar.
+    window.addEventListener("error", function (event) {
+      const node = event.target;
+      if (node.tagName !== "SCRIPT" && node.tagName !== "LINK") return;
+      function retryNotice() {
+        if (document.getElementById("load-retry")) return;
+        const retry = document.createElement("button");
+        retry.id = "load-retry";
+        retry.textContent = "部分页面资源未加载，点此重试";
+        retry.style.cssText = "position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99999;background:#435e48;color:white;padding:12px;border:0;border-radius:10px;white-space:nowrap";
+        retry.onclick = () => location.reload();
+        document.body.appendChild(retry);
+      }
+      if (document.body) retryNotice();
+      else document.addEventListener("DOMContentLoaded",retryNotice);
+    },true);
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=touch2">
+  <link rel="stylesheet" href="css/studio.css?v=touch2">
 </head>
 <body>
 
@@ -437,19 +455,28 @@
   </dialog>
 
   <footer>草木生印 · BOTANICAL IMPRESSIONS <span>让自然的痕迹，成为可以收藏的故事。</span></footer>
-  <script src="js/plants.js"></script>
-  <script src="js/sound.js"></script>
+  <script>
+    // Recover from a failed lightweight image, without retrying indefinitely.
+    document.addEventListener("error", function(e) {
+      const img = e.target;
+      if (img.tagName === "IMG" && !img.onerror && img.src.includes("/assets/light/")) {
+        img.src = img.src.replace("/assets/light/","/assets/images/").replace(".webp",".png");
+      }
+    },true);
+  </script>
+  <script src="js/plants.js?v=touch2"></script>
+  <script src="js/sound.js?v=touch2"></script>
   
-  <script src="js/collection-space.js"></script><script src="js/main.js?v=light1"></script>
-  <script src="js/atlas.js"></script>
-  <script src="js/studio.js?v=light1"></script>
+  <script src="js/collection-space.js?v=touch2"></script><script src="js/main.js?v=touch2"></script>
+  <script src="js/atlas.js?v=touch2"></script>
+  <script src="js/studio.js?v=touch2"></script>
   <script>
     // Local file previews need embedded textures for canvas export.
     const printSource = location.protocol === "file:" ? "print-assets" : "print-paths";
     document.write('<script src="js/' + printSource + '.js"><\/script>');
   </script>
-  <script src="js/flow.js?v=light1"></script>
-<script src="js/carriers.js"></script>
+  <script src="js/flow.js?v=touch2"></script>
+<script src="js/carriers.js?v=touch2"></script>
 </body>
 </html>
 
