@@ -402,3 +402,43 @@
 @media(max-height:540px) and (pointer:coarse) {
  #explore .garden-stage:not(.courtyard) .garden-pansy, #explore .garden-stage.courtyard .garden-pansy {--base:70%;--left:61%}
 }
+
+/* 芳草小径：围绕花门取景，按两侧花境排列，不沿用山野花境的落点。 */
+@media (max-width:760px) and (orientation:portrait) {
+  #explore .garden-stage.courtyard {
+    background-size:cover;
+    background-position:54% center;
+  }
+  #explore .garden-stage.courtyard .garden-plant {
+    width:calc(var(--size) * 1vw);
+    width:min(calc(var(--size) * 1cqw),calc(var(--size) * .58cqh));
+    height:auto;
+    aspect-ratio:1;
+  }
+  #explore .garden-stage.courtyard .garden-ginkgo {--left:18%;--base:43%;--size:36}
+  #explore .garden-stage.courtyard .garden-maple {--left:82%;--base:40%;--size:35}
+  #explore .garden-stage.courtyard .garden-cosmos {--left:22%;--base:60%;--size:26}
+  #explore .garden-stage.courtyard .garden-mugwort {--left:70%;--base:55%;--size:23;z-index:4}
+  #explore .garden-stage.courtyard .garden-rose {--left:15%;--base:80%;--size:29}
+  #explore .garden-stage.courtyard .garden-fern {--left:84%;--base:72%;--size:26}
+  #explore .garden-stage.courtyard .garden-pansy {--left:59%;--base:82%;--size:22}
+  #explore .garden-stage.courtyard .garden-cosmos {z-index:4}
+  #explore .garden-stage.courtyard .garden-tag {top:87%;padding:4px 7px}
+  #explore .garden-stage.courtyard .garden-tag strong {font-size:13px}
+  #explore .garden-stage.courtyard .garden-plant-art img {object-fit:contain;object-position:center bottom;transform:none}
+}
+@media (max-width:760px) and (orientation:portrait) and (max-height:710px) {
+  #explore .garden-stage.courtyard {min-height:452px}
+  #explore .garden-stage.courtyard .garden-fern {--base:73%}
+  #explore .garden-stage.courtyard .garden-pansy {--base:79%}
+}
+@media (max-height:540px) and (orientation:landscape) and (pointer:coarse) {
+  #explore .garden-stage.courtyard {background-size:cover;background-position:center 58%}
+  #explore .garden-stage.courtyard .garden-ginkgo {--left:17%;--base:46%}
+  #explore .garden-stage.courtyard .garden-maple {--left:82%;--base:45%}
+  #explore .garden-stage.courtyard .garden-cosmos {--left:12%;--base:80%}
+  #explore .garden-stage.courtyard .garden-rose {--left:30%;--base:77%}
+  #explore .garden-stage.courtyard .garden-mugwort {--left:34%;--base:51%}
+  #explore .garden-stage.courtyard .garden-pansy {--left:66%;--base:68%}
+  #explore .garden-stage.courtyard .garden-fern {--left:84%;--base:79%}
+}
