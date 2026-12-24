@@ -64,8 +64,10 @@ function resetGuide() {
   search.focus();
 }
 
+const smallArt = matchMedia("(pointer:coarse), (max-width:1100px)");
+function assetRoot(){ return smallArt.matches ? "assets/mobile/" : "assets/light/"; }
 function thumbnail(path) {
-  return path.replace("assets/images/", "assets/light/").replace(/\.png$/, ".webp");
+  return path.replace("assets/images/", assetRoot()).replace(/\.png$/, ".webp");
 }
 
 function cardHTML(plant, mode) {
@@ -158,9 +160,31 @@ renderAll();
   scene.classList.add("exploring");
   const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
 
+  // Anchor a portion of the original scattering to the actual button boxes.
+  // This keeps the pile centred when the three entries wrap or turn sideways.
+  function coverEntries() {
+    const rect = layer.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const slots = entries.map(e=>e.getBoundingClientRect());
+    const anchors = pieces.filter(({element}) => parseFloat(element.style.getPropertyValue("--y")) < 48).slice(0,33);
+    anchors.forEach(({element},i)=>{
+      if (!smallArt.matches) {
+        element.style.removeProperty("left");
+        element.style.removeProperty("top");
+        return;
+      }
+      const box = slots[i%slots.length];
+      const t = Math.floor(i/slots.length);
+      element.style.left = (box.left-rect.left+box.width*(.5+((t*7)%11-5)*.075))+"px";
+      element.style.top = (box.top-rect.top+box.height*(.5+.38*Math.sin(4.1*i)))+"px";
+    });
+  }
+  coverEntries();
+  if (window.ResizeObserver) new ResizeObserver(coverEntries).observe(layer);
+  else window.addEventListener("resize",coverEntries);
   let contact, lastTap, suppressUntil = 0;
   const note = scene.querySelector(".desk-note");
-  if (navigator.maxTouchPoints) note.textContent = "滑动拨开花叶 · 轻点进入 · 双击空白处复位";
+  if (navigator.maxTouchPoints) note.textContent = "滑过花叶发现入口 · 双击空白处复位";
   scene.addEventListener("pointerdown", e => {
     if (e.pointerType === "mouse" || !e.isPrimary) return;
     contact = { id:e.pointerId, x:e.clientX, y:e.clientY, moved:false };
@@ -193,9 +217,8 @@ renderAll();
     }
     for (const entry of entries) {
       const box = entry.getBoundingClientRect();
-      if (event.pointerType === "touch" ||
-          (Math.abs(event.clientX - box.left - box.width / 2) < box.width / 2 + 45 &&
-           Math.abs(event.clientY - box.top - box.height / 2) < 105)) {
+      if ((Math.abs(event.clientX - box.left - box.width / 2) < box.width / 2 + (event.pointerType==="touch" ? 0 : 45) &&
+           Math.abs(event.clientY - box.top - box.height / 2) < (event.pointerType === "touch" ? box.height/2+5 : 105))) {
         entry.classList.add("discovered");
       }
     }

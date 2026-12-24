@@ -1,4 +1,5 @@
 const carriers = {
+  bookmark:{name:"书签",x:40,y:24,scale:.20,height:640/900,zoom:1.4},
   cotton: {name:"棉布", x:6.65,y:6.9,scale:.867},
   linen: {name:"亚麻布", x:6.65,y:6.9,scale:.867},
   shirt: {name:"T恤", x:26,y:30,scale:.47},
@@ -7,11 +8,12 @@ const carriers = {
 };
 function applyCarrier(key) {
   const area = carriers[key];
+  if (key==="bookmark" && !printAssets.bookmark) printAssets.bookmark = bookmarkPaper();
   surface.style.backgroundImage = "url(" + printAssets[key] + ")";
   surface.style.backgroundSize = "100% 100%";
   surface.setAttribute("aria-label",area.name+"操作区");
   Object.assign(board.style,{inset:"auto",left:area.x+"%",top:area.y+"%",
-    width:area.scale*100+"%",height:area.scale*100+"%"});
+    width:area.scale*100+"%",height:(area.height ?? area.scale)*100+"%"});
 }
 const sizeSlide = document.getElementById("size-slide");
 const sizeValue = document.getElementById("size-value");
@@ -135,4 +137,39 @@ function onShirt(x,y){
     if((ay>py)!==(by>py) && px<(bx-ax)*(py-ay)/(by-ay)+ax) inside=!inside;
   }
   return inside;
+}
+
+// Paper grain is seeded so saved compositions reopen on the same stock.
+function bookmarkPaper() {
+  const c=document.createElement("canvas");
+  c.width=1200; c.height=900;
+  const g=c.getContext("2d");
+  let seed=47;
+  const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+  g.save();
+  g.beginPath();
+  g.moveTo(462,875);g.lineTo(462,147);g.lineTo(492,117);
+  g.lineTo(708,117);g.lineTo(738,147);g.lineTo(738,875);g.closePath();
+  g.clip();
+  const paper=g.createLinearGradient(462,0,738,0);
+  paper.addColorStop(0,"#e6d4b0");paper.addColorStop(.03,"#f5e9ce");paper.addColorStop(.5,"#fff7e5");paper.addColorStop(1,"#efe0be");
+  g.fillStyle=paper;g.fillRect(460,110,280,770);
+  for(let n=0;n<33000;n++){
+    g.fillStyle=rand()>.55?"#92633213":"#ffffff55";
+    g.fillRect(460+rand()*280,115+rand()*760,rand()*3+.4,rand()*1.6);
+  }
+  g.strokeStyle="#a7864f";g.lineWidth=1.5;
+  g.beginPath();g.moveTo(473,863);g.lineTo(473,152);g.lineTo(497,128);
+  g.lineTo(703,128);g.lineTo(727,152);g.lineTo(727,863);g.closePath();g.stroke();
+  g.restore();
+  g.beginPath();g.arc(600,164,13,0,Math.PI*2);
+  g.lineWidth=6;g.strokeStyle="#b58b50";g.stroke();g.globalCompositeOperation="destination-out";g.fill();
+  g.globalCompositeOperation="source-over";
+  for(const [width,color] of [[10,"#394c3c"],[6,"#748357"],[2,"#b3ad78"]]){
+    g.lineWidth=width;g.strokeStyle=color;g.lineCap="round";
+    g.beginPath();g.moveTo(594,162);g.bezierCurveTo(603,117,543,36,585,23);
+    g.bezierCurveTo(675,10,599,107,606,162);g.stroke();
+    for(let i=0;i<4;i++){g.beginPath();g.moveTo(590,97+i*5);g.lineTo(609,95+i*5);g.stroke()}
+  }
+  return c.toDataURL();
 }

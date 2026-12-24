@@ -13,7 +13,7 @@ function gardenZone(zone) {
   background.onerror = () => {
     if (currentZone === zone) stage.style.backgroundImage = "url(assets/images/garden/"+name+".png)";
   };
-  background.src = "assets/light/garden/"+name+".webp";
+  background.src = assetRoot()+"garden/"+name+".webp";
   document.querySelector(".garden-stage").classList.toggle("wetland",zone===2);
   gardenSound.garden(zone);
   document.querySelector(".garden-stage").classList.toggle("courtyard", zone === 1);
@@ -32,7 +32,7 @@ function gardenZone(zone) {
       image.onerror = null;
       image.src = "assets/images/garden/"+artFolder+id+".png";
     };
-    image.src = "assets/light/garden/"+artFolder+id+".webp";
+    image.src = assetRoot()+"garden/"+artFolder+id+".webp";
     image.alt = plant.name;
     button.classList.toggle("is-collected",isCollected(id));
   });
@@ -113,8 +113,9 @@ async function beginPrint() {
       const size = piece.size * 12;
       dye.save();
       const area = carriers[studioState.fabric];
-      dye.translate((area.x + piece.x*area.scale)*12,(area.y + piece.y*area.scale)*9);
-      dye.scale(area.scale, area.scale);
+      dye.translate((area.x + piece.x*area.scale)*12,(area.y + piece.y*(area.height ?? area.scale))*9);
+      const magnification = area.scale*(area.zoom || 1);
+      dye.scale(magnification,magnification);
       dye.rotate(piece.angle*Math.PI/180);
       if (piece.mirror) dye.scale(-1,1);
       const isFlower = materials.get(piece.id).group === "花朵" || piece.id === "shiso";
@@ -215,7 +216,13 @@ reveal.onclick = () => {
 };
 savePrint.onclick = () => {
   const link = document.createElement("a");
-  link.href = surface.toDataURL("image/png");
+  let output = surface;
+  if (studioState.fabric === "bookmark") {
+    output = document.createElement("canvas");
+    output.width=290; output.height=880;
+    output.getContext("2d").drawImage(surface,455,10,290,880,0,0,290,880);
+  }
+  link.href = output.toDataURL("image/png");
   link.download = (titleField.value.trim() || "草木生印")+".png";
   link.click();
 };

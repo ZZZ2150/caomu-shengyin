@@ -87,6 +87,9 @@ function startWorkshop(plant = null) {
   const back = document.getElementById("studio-back");
   back.textContent = origin === journal ? "← 返回植物档案" : "← 返回" + origin.querySelector("h1,h2").textContent.trim().replace("草木生印","首页");
   back.onclick = () => showPage(origin.id);
+  for (const hammer of studio.querySelectorAll("img[data-src]")) {
+    if (!hammer.src) hammer.src=hammer.dataset.src;
+  }
   showMaterials(plant ? materials.get(plant.id).group : activeGroup);
   if (!studio.dataset.mode) renderStudio();
   showPage("workshop");
@@ -142,14 +145,15 @@ function bounded(piece, fabric = studioState.fabric) {
   const radians = piece.angle * Math.PI / 180;
   const half = piece.size * (Math.abs(Math.cos(radians)) + Math.abs(Math.sin(radians))) / 2;
   const limit = (value, margin) => Math.max(margin, Math.min(100 - margin, value));
-  return {...piece, x:limit(piece.x,half), y:limit(piece.y,half * 4 / 3)};
+  const mark = fabric === "bookmark";
+  return {...piece, x:limit(piece.x,half*(mark?1.4:1)), y:limit(piece.y,half*(mark ? .525 : 4/3))};
 }
 
 function positionPiece(button, piece) {
   button.querySelector("img").style.transform = piece.mirror ? "scaleX(-1)" : "";
   button.style.left = piece.x + "%";
   button.style.top = piece.y + "%";
-  button.style.width = piece.size + "%";
+  button.style.width = piece.size * (studioState.fabric==="bookmark"?1.4:1) + "%";
   button.style.setProperty("--angle", piece.angle + "deg");
 }
 
@@ -157,9 +161,9 @@ function addPiece(id, x, y) {
   const pieces = studioState.pieces;
   const n = pieces.length;
   const piece = bounded({
-    id, angle:0, size:26,
-    x:x ?? [50,22,78][n % 3],
-    y:y ?? [50,24,76][Math.floor(n / 3) % 3]
+    id, angle:0, size:studioState.fabric==="bookmark"?41:26,
+    x:x ?? (studioState.fabric==="bookmark"?50:[50,22,78][n % 3]),
+    y:y ?? (studioState.fabric==="bookmark"?[50,20,80][n%3]:[50,24,76][Math.floor(n / 3) % 3])
   });
   updateStudio({pieces:[...pieces,piece],selected:n,plantId:id}, "拖动调整位置，选中后可旋转、缩放或删除。");
 }
